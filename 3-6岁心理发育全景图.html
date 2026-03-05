@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3–6岁心理发育全景图</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6f0;
+    --ink: #2c2520;
+    --ink-light: #6b5e54;
+    --accent-warm: #e07a3a;
+    --accent-rose: #c94d6b;
+    --accent-teal: #2a8a7a;
+    --accent-blue: #3d72b4;
+    --accent-purple: #7b5ea7;
+    --accent-gold: #c49a2a;
+    --card-bg: #fffcf7;
+    --shadow: 0 2px 20px rgba(44,37,32,0.08);
+    --shadow-hover: 0 8px 40px rgba(44,37,32,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 60px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(224,122,58,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--accent-warm), var(--accent-rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero .subtitle {
+    font-size: 16px;
+    color: var(--ink-light);
+    max-width: 500px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* 3 big tasks */
+  .three-tasks {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 20px 24px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .task-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1.5px solid rgba(44,37,32,0.08);
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+  }
+  .task-pill:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .task-pill .num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .task-pill:nth-child(1) .num { background: var(--accent-warm); }
+  .task-pill:nth-child(2) .num { background: var(--accent-teal); }
+  .task-pill:nth-child(3) .num { background: var(--accent-blue); }
+
+  /* Main content */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Section header */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 50px 0 24px;
+    cursor: default;
+  }
+  .section-header .icon {
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  /* Dev line cards */
+  .dev-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1.5px solid rgba(44,37,32,0.06);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .dev-card:hover { box-shadow: var(--shadow-hover); }
+  .dev-card-header {
+    padding: 20px 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .dev-card-header h3 {
+    font-size: 17px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dev-card-header .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .dev-card-header .arrow {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+    color: var(--ink-light);
+  }
+  .dev-card.open .arrow { transform: rotate(180deg); }
+  .dev-card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .dev-card.open .dev-card-body { max-height: 800px; }
+  .dev-card-content {
+    padding: 0 24px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) {
+    .dev-card-content { grid-template-columns: 1fr; }
+  }
+  .info-box {
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+  .info-box .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+  .info-box ul { padding-left: 18px; }
+  .info-box li { margin-bottom: 4px; }
+  .see { background: #f0f7f5; }
+  .mean { background: #f5f0f7; }
+  .risk { background: #fdf0ef; }
+  .do { background: #eef4fb; }
+
+  /* Flow diagram */
+  .flow-section {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1.5px solid rgba(44,37,32,0.06);
+    box-shadow: var(--shadow);
+    padding: 32px 24px;
+    margin-bottom: 20px;
+  }
+  .flow-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    min-width: 120px;
+  }
+  .flow-arrow {
+    font-size: 20px;
+    color: var(--ink-light);
+  }
+  .flow-good { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+  .flow-bad { background: #fce4ec; color: #c62828; border: 1px solid #f8bbd0; }
+  .flow-neutral { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2; }
+
+  /* Golden structure */
+  .golden {
+    display: flex;
+    gap: 0;
+    margin: 20px 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .golden-step {
+    flex: 1;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .golden-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #fff;
+    z-index: 1;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .golden-step .step-num {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.8;
+    margin-bottom: 6px;
+    letter-spacing: 0.1em;
+  }
+  .golden-step .step-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .golden-step .step-example {
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .golden-step:nth-child(1) { background: linear-gradient(135deg, #4db6ac, #26a69a); color: #fff; }
+  .golden-step:nth-child(2) { background: linear-gradient(135deg, #ef8c5e, #e07a3a); color: #fff; }
+  .golden-step:nth-child(3) { background: linear-gradient(135deg, #5c8ec6, #3d72b4); color: #fff; }
+
+  @media (max-width: 600px) {
+    .golden { flex-direction: column; }
+    .golden-step:not(:last-child)::after {
+      content: '↓'; right: 50%; top: auto; bottom: -12px; transform: translateX(50%);
+    }
+  }
+
+  /* Pitfalls */
+  .pitfall-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  @media (max-width: 700px) { .pitfall-grid { grid-template-columns: 1fr; } }
+  .pitfall-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    border-left: 4px solid var(--accent-rose);
+    box-shadow: var(--shadow);
+  }
+  .pitfall-card .pit-icon { font-size: 28px; margin-bottom: 10px; }
+  .pitfall-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--accent-rose); }
+  .pitfall-card p { font-size: 13px; color: var(--ink-light); }
+
+  /* Health indicators */
+  .indicators {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 600px) { .indicators { grid-template-columns: 1fr; } }
+  .indicator {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+  }
+  .indicator .check {
+    width: 24px; height: 24px;
+    background: linear-gradient(135deg, #66bb6a, #43a047);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 13px; flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Core reminder */
+  .core-reminder {
+    background: linear-gradient(135deg, #2c2520 0%, #4a3f38 100%);
+    color: #faf6f0;
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    margin-top: 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .core-reminder::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(224,122,58,0.15), transparent 70%);
+  }
+  .core-reminder h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: var(--accent-warm);
+  }
+  .core-three {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .core-item {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 16px 24px;
+    font-size: 15px;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+  }
+  .core-item .emoji { font-size: 24px; display: block; margin-bottom: 8px; }
+
+  /* Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>3–6 岁心理发育全景图</h1>
+  <p class="subtitle">理解孩子的大脑在发生什么，才能知道家里该怎么做</p>
+</div>
+
+<div class="three-tasks">
+  <div class="task-pill"><span class="num">1</span> 我是谁？— 自我概念成形</div>
+  <div class="task-pill"><span class="num">2</span> 我能不能？— 自主与胜任感</div>
+  <div class="task-pill"><span class="num">3</span> 我和别人？— 依恋关系升级</div>
+</div>
+
+<div class="container">
+
+  <!-- 发育主线 -->
+  <div class="section-header fade-in">
+    <div class="icon" style="background:linear-gradient(135deg,#ffe0b2,#ffcc80);">🧠</div>
+    <h2>四条心理发育主线</h2>
+  </div>
+
+  <!-- Card 1 -->
+  <div class="dev-card fade-in open" data-card>
+    <div class="dev-card-header" onclick="toggleCard(this)">
+      <h3>🪞 自我意识爆发 <span class="tag" style="background:#fff3e0;color:#e65100;">3–6岁核心</span></h3>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="dev-card-body">
+      <div class="dev-card-content">
+        <div class="info-box see">
+          <div class="label">👀 你会看到</div>
+          <ul>
+            <li>很在意被怎么看</li>
+            <li>"我自己来！""我不！"</li>
+            <li>开始比较：我厉不厉害？</li>
+          </ul>
+        </div>
+        <div class="info-box mean">
+          <div class="label">🧩 心理含义</div>
+          <p>孩子在搭建"自我画像"，但极其脆弱——外界反馈直接变成"我是谁"的证据。</p>
+        </div>
+        <div class="info-box risk">
+          <div class="label">⚠️ 风险点</div>
+          <p>随口的标签（"你真笨/烦/胆小"）会被孩子当成事实，内化很深。</p>
+        </div>
+        <div class="info-box do">
+          <div class="label">✅ 怎么做</div>
+          <p>夸过程不夸标签："你刚才很专心" 而非 "你真聪明"。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="dev-card fade-in" data-card>
+    <div class="dev-card-header" onclick="toggleCard(this)">
+      <h3>🌊 情绪系统升级 <span class="tag" style="background:#fce4ec;color:#c62828;">刹车没长好</span></h3>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="dev-card-body">
+      <div class="dev-card-content">
+        <div class="info-box see">
+          <div class="label">👀 你会看到</div>
+          <ul>
+            <li>情绪来得快、去得也快</li>
+            <li>小事崩溃（饼干碎了 → 世界末日）</li>
+            <li>"无理取闹"的高频时段</li>
+          </ul>
+        </div>
+        <div class="info-box mean">
+          <div class="label">🧩 心理含义</div>
+          <p>不是品质问题，是神经发育：情绪发动机很猛，控制系统还在施工中。</p>
+        </div>
+        <div class="info-box risk">
+          <div class="label">⚠️ 风险点</div>
+          <p>用羞辱/威胁压下去 → 孩子学会两极：压抑（表面乖）或升级（更大情绪夺控制）。</p>
+        </div>
+        <div class="info-box do">
+          <div class="label">✅ 怎么做</div>
+          <p>崩溃时：保护安全 → 简短命名情绪 → 等下降后再复盘。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="dev-card fade-in" data-card>
+    <div class="dev-card-header" onclick="toggleCard(this)">
+      <h3>⚖️ 内疚 vs 羞耻分化 <span class="tag" style="background:#e8eaf6;color:#3949ab;">道德感雏形</span></h3>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="dev-card-body">
+      <div class="dev-card-content">
+        <div class="info-box see">
+          <div class="label">👀 你会看到</div>
+          <ul>
+            <li>编故事、怕怪物/黑暗</li>
+            <li>做错事 → 躲/否认/撒谎</li>
+            <li>或哭着说"我不是好孩子"</li>
+          </ul>
+        </div>
+        <div class="info-box mean">
+          <div class="label">🧩 心理含义</div>
+          <p><strong>内疚</strong> = 我做错了事（可修复）<br><strong>羞耻</strong> = 我这个人不好（难修复）<br>家庭反馈决定孩子偏向哪种。</p>
+        </div>
+        <div class="info-box risk">
+          <div class="label">⚠️ 风险点</div>
+          <p>撒谎多数源于：怕失去爱、怕羞辱、想保住"好孩子"形象。</p>
+        </div>
+        <div class="info-box do">
+          <div class="label">✅ 怎么做</div>
+          <p>传达："做错事有后果，但不会失去关系。" 先稳定 → 还原 → 修复 → 后果。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="dev-card fade-in" data-card>
+    <div class="dev-card-header" onclick="toggleCard(this)">
+      <h3>🤝 社交与边界 <span class="tag" style="background:#e0f2f1;color:#00695c;">关系练习场</span></h3>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="dev-card-body">
+      <div class="dev-card-content">
+        <div class="info-box see">
+          <div class="label">👀 你会看到</div>
+          <ul>
+            <li>"这是我的！" 争抢、占有欲</li>
+            <li>试探规则：打人/抢/说狠话</li>
+            <li>偶尔"很讲理"（不稳定）</li>
+          </ul>
+        </div>
+        <div class="info-box mean">
+          <div class="label">🧩 心理含义</div>
+          <p>在练习：我想要什么 + 别人也想要什么 + 怎么在冲突里仍然被爱。</p>
+        </div>
+        <div class="info-box risk">
+          <div class="label">⚠️ 风险点</div>
+          <p>用"谁更乖"来裁决 → 孩子学到：关系里靠赢、靠演、靠压制才安全。</p>
+        </div>
+        <div class="info-box do">
+          <div class="label">✅ 怎么做</div>
+          <p>允许冲突存在，引导表达而非裁判对错。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 情绪调节的三种模板 -->
+  <div class="section-header fade-in">
+    <div class="icon" style="background:linear-gradient(135deg,#e1bee7,#ce93d8);">🔄</div>
+    <h2>你给孩子的情绪调节模板</h2>
+  </div>
+
+  <div class="flow-section fade-in">
+    <div class="flow-title">孩子从你身上"借用"调节系统</div>
+    <div class="flow-row">
+      <div class="flow-step flow-good">你能接住情绪</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step flow-good">孩子学会稳定</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step flow-bad">你否认 / 嘲讽</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step flow-bad">孩子学会压抑或爆炸</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step flow-neutral">你被情绪操控</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step flow-neutral">孩子学会"情绪是权力"</div>
+    </div>
+  </div>
+
+  <!-- 黄金结构 -->
+  <div class="section-header fade-in">
+    <div class="icon" style="background:linear-gradient(135deg,#c8e6c9,#a5d6a7);">💬</div>
+    <h2>说话的黄金结构</h2>
+  </div>
+
+  <div class="golden fade-in">
+    <div class="golden-step">
+      <div class="step-num">第一步</div>
+      <div class="step-title">共情</div>
+      <div class="step-example">"你很生气，因为你特别想要那个玩具。"</div>
+    </div>
+    <div class="golden-step">
+      <div class="step-num">第二步</div>
+      <div class="step-title">边界</div>
+      <div class="step-example">"但我们不能打人 / 不能抢。"</div>
+    </div>
+    <div class="golden-step">
+      <div class="step-num">第三步</div>
+      <div class="step-title">选择</div>
+      <div class="step-example">"你可以说'轮到我了吗'，或者先去那边等。"</div>
+    </div>
+  </div>
+
+  <!-- 常见坑 -->
+  <div class="section-header fade-in">
+    <div class="icon" style="background:linear-gradient(135deg,#ffcdd2,#ef9a9a);">🚧</div>
+    <h2>最常见的三个坑</h2>
+  </div>
+
+  <div class="pitfall-grid fade-in">
+    <div class="pitfall-card">
+      <div class="pit-icon">🏷️</div>
+      <h4>行为 → 人格</h4>
+      <p>"你怎么这么自私/没用/烦"<br>→ 直接灌输羞耻感，孩子信以为真。</p>
+    </div>
+    <div class="pitfall-card">
+      <div class="pit-icon">😱</div>
+      <h4>恐惧换服从</h4>
+      <p>短期有效，长期代价：讨好、撒谎、情绪失调。</p>
+    </div>
+    <div class="pitfall-card">
+      <div class="pit-icon">🌀</div>
+      <h4>自己不稳要孩子稳</h4>
+      <p>孩子学到："情绪是危险的，最好别有" 或 "谁情绪大谁赢"。</p>
+    </div>
+  </div>
+
+  <!-- 健康指标 -->
+  <div class="section-header fade-in">
+    <div class="icon" style="background:linear-gradient(135deg,#c8e6c9,#81c784);">📋</div>
+    <h2>6 个健康自检指标</h2>
+  </div>
+
+  <div class="indicators fade-in">
+    <div class="indicator"><span class="check">✓</span><span>闹完能回来贴你（关系可修复）</span></div>
+    <div class="indicator"><span class="check">✓</span><span>做错事敢承认一点点（不极端恐惧）</span></div>
+    <div class="indicator"><span class="check">✓</span><span>能用少量词表达情绪（哪怕粗糙）</span></div>
+    <div class="indicator"><span class="check">✓</span><span>"我自己来"的冲劲，也能接受帮助</span></div>
+    <div class="indicator"><span class="check">✓</span><span>社交冲突多但在进步（不是零冲突）</span></div>
+    <div class="indicator"><span class="check">✓</span><span>不需要靠撒谎/讨好维持安全感</span></div>
+  </div>
+
+  <!-- 核心提醒 -->
+  <div class="core-reminder fade-in">
+    <h3>最值得投资的是：你自己的情绪稳定与修复能力</h3>
+    <p style="opacity:0.8;font-size:15px;margin-bottom:20px;">你不需要做完美父母，只需要做到三件事：</p>
+    <div class="core-three">
+      <div class="core-item"><span class="emoji">🔁</span>经常可预测</div>
+      <div class="core-item"><span class="emoji">🩹</span>会道歉会修复</div>
+      <div class="core-item"><span class="emoji">🛡️</span>不把情绪当武器</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleCard(header) {
+  const card = header.closest('.dev-card');
+  card.classList.toggle('open');
+}
+
+// Scroll-triggered fade in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
