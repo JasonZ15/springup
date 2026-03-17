@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0–18岁 代际止损路线图</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ed;
+    --ink: #2c2520;
+    --ink-light: #7a6e64;
+    --card: #fffcf8;
+    --shadow-sm: 0 1px 8px rgba(44,37,32,0.06);
+    --shadow-md: 0 4px 24px rgba(44,37,32,0.10);
+    --shadow-lg: 0 8px 40px rgba(44,37,32,0.14);
+    --r: 16px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 56px 24px 32px;
+    position: relative;
+  }
+  .hero::before {
+    content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);
+    width:700px;height:700px;
+    background:radial-gradient(circle,rgba(180,130,80,0.07) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero h1 {
+    font-family:'Noto Serif SC',serif;
+    font-size:clamp(26px,5vw,42px);
+    font-weight:700;
+    letter-spacing:0.03em;
+    background:linear-gradient(135deg,#b47a3e,#c94d6b,#3d72b4);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:10px;
+  }
+  .hero .sub { font-size:15px; color:var(--ink-light); max-width:520px; margin:0 auto; font-weight:300; }
+
+  /* ── Timeline spine ── */
+  .container { max-width:940px; margin:0 auto; padding:0 24px 80px; position:relative; }
+
+  .timeline-line {
+    position:absolute; left:50%; top:0; bottom:0;
+    width:3px;
+    background:linear-gradient(to bottom,
+      #e8a44a 0%, #e8a44a 25%,
+      #c94d6b 25%, #c94d6b 50%,
+      #3d72b4 50%, #3d72b4 75%,
+      #7b5ea7 75%, #7b5ea7 100%);
+    transform:translateX(-50%);
+    border-radius:2px;
+    z-index:0;
+  }
+  @media(max-width:768px){ .timeline-line{display:none;} }
+
+  /* ── Stage block ── */
+  .stage {
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 60px 1fr;
+    align-items:start;
+    margin-bottom:60px;
+    z-index:1;
+  }
+  @media(max-width:768px){
+    .stage { grid-template-columns:1fr; gap:0; }
+  }
+  .stage:nth-child(odd) .stage-card { grid-column:1; }
+  .stage:nth-child(even) .stage-card { grid-column:3; }
+  @media(max-width:768px){
+    .stage:nth-child(odd) .stage-card,
+    .stage:nth-child(even) .stage-card { grid-column:1; }
+  }
+
+  /* center dot */
+  .stage-dot {
+    grid-column:2; grid-row:1;
+    width:48px;height:48px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+    color:#fff;font-weight:700;
+    justify-self:center;
+    box-shadow:var(--shadow-md);
+    position:relative;
+    z-index:2;
+  }
+  @media(max-width:768px){
+    .stage-dot { display:none; }
+  }
+
+  /* card */
+  .stage-card {
+    background:var(--card);
+    border-radius:var(--r);
+    box-shadow:var(--shadow-md);
+    overflow:hidden;
+    transition:box-shadow 0.3s;
+    opacity:0; transform:translateY(24px);
+    transition:opacity 0.6s ease,transform 0.6s ease,box-shadow 0.3s;
+  }
+  .stage-card.visible { opacity:1; transform:translateY(0); }
+  .stage-card:hover { box-shadow:var(--shadow-lg); }
+
+  .card-top {
+    padding:24px 24px 16px;
+    cursor:pointer;
+    user-select:none;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .card-top h2 {
+    font-family:'Noto Serif SC',serif;
+    font-size:20px;font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+  .card-top .age-badge {
+    font-size:12px;font-weight:600;
+    padding:3px 12px;border-radius:20px;
+    letter-spacing:0.05em;
+  }
+  .card-top .arrow {
+    font-size:18px;color:var(--ink-light);
+    transition:transform 0.3s;
+  }
+  .stage-card.open .arrow { transform:rotate(180deg); }
+  .card-body {
+    max-height:0;overflow:hidden;transition:max-height 0.5s ease;
+  }
+  .stage-card.open .card-body { max-height:1200px; }
+  .card-inner { padding:0 24px 28px; }
+
+  /* sub-sections inside card */
+  .sub-section {
+    margin-bottom:18px;
+    padding:16px;
+    border-radius:12px;
+  }
+  .sub-section .sub-label {
+    font-size:12px;font-weight:700;
+    letter-spacing:0.08em;text-transform:uppercase;
+    margin-bottom:8px;opacity:0.75;
+  }
+  .sub-section p, .sub-section li { font-size:14px; }
+  .sub-section ul { padding-left:18px; }
+  .sub-section li { margin-bottom:4px; }
+
+  .fear-box { background:#fdf0ef; }
+  .role-box { background:#eef4fb; }
+  .build-box { background:#f0f7f5; }
+  .avoid-box { background:#fefce8; }
+
+  .lang-box {
+    background:linear-gradient(135deg,rgba(44,37,32,0.04),rgba(44,37,32,0.08));
+    border-radius:12px;
+    padding:18px 20px;
+    text-align:center;
+    font-family:'Noto Serif SC',serif;
+    font-size:17px;
+    font-weight:700;
+    letter-spacing:0.02em;
+    margin-top:4px;
+  }
+
+  /* ── Colors per stage ── */
+  .s0 .stage-dot { background:linear-gradient(135deg,#e8a44a,#d4903a); }
+  .s0 .card-top h2 { color:#c48a2a; }
+  .s0 .age-badge { background:#fef3e0; color:#c48a2a; }
+  .s0 .lang-box { color:#b47a3e; }
+
+  .s1 .stage-dot { background:linear-gradient(135deg,#c94d6b,#b8405c); }
+  .s1 .card-top h2 { color:#c94d6b; }
+  .s1 .age-badge { background:#fce4ec; color:#c94d6b; }
+  .s1 .lang-box { color:#b8405c; }
+
+  .s2 .stage-dot { background:linear-gradient(135deg,#3d72b4,#3564a0); }
+  .s2 .card-top h2 { color:#3d72b4; }
+  .s2 .age-badge { background:#e3edf7; color:#3d72b4; }
+  .s2 .lang-box { color:#3564a0; }
+
+  .s3 .stage-dot { background:linear-gradient(135deg,#7b5ea7,#6a4f94); }
+  .s3 .card-top h2 { color:#7b5ea7; }
+  .s3 .age-badge { background:#ede7f6; color:#7b5ea7; }
+  .s3 .lang-box { color:#6a4f94; }
+
+  /* ── Cross-stage principle ── */
+  .principle-section {
+    margin-top:40px;
+    position:relative;
+    z-index:1;
+  }
+  .principle-card {
+    background:linear-gradient(135deg,#2c2520,#3e342d);
+    color:#faf6f0;
+    border-radius:20px;
+    padding:44px 32px;
+    text-align:center;
+    box-shadow:var(--shadow-lg);
+    position:relative;overflow:hidden;
+  }
+  .principle-card::before {
+    content:'';position:absolute;top:-60px;right:-60px;
+    width:240px;height:240px;
+    background:radial-gradient(circle,rgba(224,122,58,0.12),transparent 70%);
+  }
+  .principle-card::after {
+    content:'';position:absolute;bottom:-60px;left:-60px;
+    width:200px;height:200px;
+    background:radial-gradient(circle,rgba(61,114,180,0.10),transparent 70%);
+  }
+  .principle-card h2 {
+    font-family:'Noto Serif SC',serif;
+    font-size:22px;font-weight:700;
+    margin-bottom:28px;
+    color:#e8a44a;
+  }
+  .principle-pills {
+    display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .principle-pill {
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:14px;
+    padding:18px 28px;
+    font-size:16px;font-weight:600;
+    backdrop-filter:blur(4px);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .principle-pill .p-emoji { font-size:28px; }
+  .principle-note {
+    font-size:14px;opacity:0.7;max-width:500px;margin:0 auto;
+    line-height:1.8;
+  }
+
+  /* ── Summary flow ── */
+  .summary-flow {
+    margin-top:40px;
+    position:relative;z-index:1;
+  }
+  .summary-title {
+    font-family:'Noto Serif SC',serif;
+    font-size:20px;font-weight:700;
+    text-align:center;
+    margin-bottom:24px;
+  }
+  .flow-track {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+  }
+  @media(max-width:700px){
+    .flow-track { grid-template-columns:1fr 1fr; }
+  }
+  .flow-item {
+    background:var(--card);
+    border-radius:14px;
+    padding:20px 16px;
+    text-align:center;
+    box-shadow:var(--shadow-sm);
+    position:relative;
+    transition:transform 0.3s,box-shadow 0.3s;
+  }
+  .flow-item:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+  .flow-item .f-age {
+    font-size:13px;font-weight:700;
+    border-radius:20px;
+    display:inline-block;
+    padding:2px 14px;
+    margin-bottom:10px;
+  }
+  .flow-item:nth-child(1) .f-age { background:#fef3e0;color:#c48a2a; }
+  .flow-item:nth-child(2) .f-age { background:#fce4ec;color:#c94d6b; }
+  .flow-item:nth-child(3) .f-age { background:#e3edf7;color:#3d72b4; }
+  .flow-item:nth-child(4) .f-age { background:#ede7f6;color:#7b5ea7; }
+  .flow-item .f-keyword {
+    font-family:'Noto Serif SC',serif;
+    font-size:18px;font-weight:700;
+    margin-bottom:6px;
+  }
+  .flow-item .f-line {
+    font-size:13px;color:var(--ink-light);
+    font-style:italic;
+  }
+  .flow-connector {
+    display:none;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>0–18 岁 代际止损路线图</h1>
+  <p class="sub">每个阶段最怕什么、你该做什么、一句反复能用的底层语言</p>
+</div>
+
+<div class="container">
+
+  <!-- Summary quick-view -->
+  <div class="summary-flow">
+    <div class="summary-title">四个阶段 · 一览</div>
+    <div class="flow-track">
+      <div class="flow-item">
+        <div class="f-age">0 – 3 岁</div>
+        <div class="f-keyword">安全感底盘</div>
+        <div class="f-line">"你需要我，我在。"</div>
+      </div>
+      <div class="flow-item">
+        <div class="f-age">3 – 6 岁</div>
+        <div class="f-keyword">自我感成形</div>
+        <div class="f-line">"事需要调整，你是好的。"</div>
+      </div>
+      <div class="flow-item">
+        <div class="f-age">6 – 12 岁</div>
+        <div class="f-keyword">规则与现实</div>
+        <div class="f-line">"你尽力了，剩下的不全由你。"</div>
+      </div>
+      <div class="flow-item">
+        <div class="f-age">12 – 18 岁</div>
+        <div class="f-keyword">身份与独立</div>
+        <div class="f-line">"你的人生是你的，但不用一个人面对。"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div style="position:relative;margin-top:56px;">
+    <div class="timeline-line"></div>
+
+    <!-- Stage 0-3 -->
+    <div class="stage s0">
+      <div class="stage-card" data-card>
+        <div class="card-top" onclick="toggle(this)">
+          <h2>🌱 <span class="age-badge">0–3 岁</span> 安全感的底盘期</h2>
+          <span class="arrow">▾</span>
+        </div>
+        <div class="card-body"><div class="card-inner">
+          <div class="sub-section fear-box">
+            <div class="sub-label">🌱 最怕什么</div>
+            <ul>
+              <li>情绪不可预测</li>
+              <li>照料反应忽冷忽热</li>
+              <li>爱与拒绝混在一起</li>
+            </ul>
+            <p style="margin-top:8px;font-weight:500;">孩子在形成无意识信念：<em>"这个世界，稳不稳定？"</em></p>
+          </div>
+          <div class="sub-section role-box">
+            <div class="sub-label">🛡️ 你最关键的作用</div>
+            <p style="font-weight:600;margin-bottom:6px;">稳定压倒一切。</p>
+            <ul>
+              <li>哭闹 → 有人来</li>
+              <li>不舒服 → 被看见</li>
+              <li>你累了 → 也不把情绪砸给他</li>
+            </ul>
+          </div>
+          <div class="sub-section build-box">
+            <div class="sub-label">🧠 你在给孩子建立什么</div>
+            <ul>
+              <li>"我值得被回应"</li>
+              <li>"情绪不会毁掉关系"</li>
+            </ul>
+          </div>
+          <div class="sub-section avoid-box">
+            <div class="sub-label">🚧 这是在避免</div>
+            <p>焦虑底色、讨好型人格、靠情绪控制他人</p>
+          </div>
+          <div class="lang-box">🗣️ "你现在需要我，我在。"</div>
+        </div></div>
+      </div>
+      <div class="stage-dot">🍼</div>
+      <div></div>
+    </div>
+
+    <!-- Stage 3-6 -->
+    <div class="stage s1">
+      <div></div>
+      <div class="stage-dot">🧸</div>
+      <div class="stage-card" data-card>
+        <div class="card-top" onclick="toggle(this)">
+          <h2>🪞 <span class="age-badge">3–6 岁</span> 自我感开始成形</h2>
+          <span class="arrow">▾</span>
+        </div>
+        <div class="card-body"><div class="card-inner">
+          <div class="sub-section fear-box">
+            <div class="sub-label">🌱 最怕什么</div>
+            <ul>
+              <li>被羞辱、被贴标签</li>
+              <li>情绪被否定</li>
+              <li>"别人都行就你不行"</li>
+            </ul>
+            <p style="margin-top:8px;font-weight:500;">孩子会把<em>"行为"误当成"我是谁"</em>。</p>
+          </div>
+          <div class="sub-section role-box">
+            <div class="sub-label">🛡️ 你最关键的作用</div>
+            <p style="font-weight:600;margin-bottom:6px;">严格区分：行为 vs 人。</p>
+            <ul>
+              <li>做错 ≠ 你不好</li>
+              <li>情绪大 ≠ 你有问题</li>
+              <li>描述行为，不上升人格</li>
+            </ul>
+          </div>
+          <div class="sub-section build-box">
+            <div class="sub-label">🧠 你在给孩子建立什么</div>
+            <ul>
+              <li>"我可以犯错而不失去爱"</li>
+              <li>"我不需要靠消失来换安全"</li>
+            </ul>
+          </div>
+          <div class="sub-section avoid-box">
+            <div class="sub-label">🚧 这是在避免</div>
+            <p>过早懂事、讨好型人格、情绪压抑</p>
+          </div>
+          <div class="lang-box">🗣️ "这件事需要调整，但你本身是好的。"</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- Stage 6-12 -->
+    <div class="stage s2">
+      <div class="stage-card" data-card>
+        <div class="card-top" onclick="toggle(this)">
+          <h2>📐 <span class="age-badge">6–12 岁</span> 规则与现实的碰撞</h2>
+          <span class="arrow">▾</span>
+        </div>
+        <div class="card-body"><div class="card-inner">
+          <div class="sub-section fear-box">
+            <div class="sub-label">🌱 最怕什么</div>
+            <ul>
+              <li>规则说一套、执行一套</li>
+              <li>努力和结果脱钩</li>
+              <li>公平被反复打脸，没人解释</li>
+            </ul>
+            <p style="margin-top:8px;font-weight:500;">孩子在问：<em>"我到底该信什么？"</em></p>
+          </div>
+          <div class="sub-section role-box">
+            <div class="sub-label">🛡️ 你最关键的作用</div>
+            <p style="font-weight:600;margin-bottom:6px;">成为"现实翻译器"。</p>
+            <p>帮孩子把世界拆成三层：</p>
+            <ul>
+              <li>① 这是规则</li>
+              <li>② 这是人性</li>
+              <li>③ 这是运气</li>
+            </ul>
+          </div>
+          <div class="sub-section build-box">
+            <div class="sub-label">🧠 你在给孩子建立什么</div>
+            <ul>
+              <li>因果感 — 我做什么，通常会发生什么</li>
+              <li>现实感 — 结果不全反映我的价值</li>
+              <li>判断力 — 何时坚持、何时调整</li>
+            </ul>
+          </div>
+          <div class="sub-section avoid-box">
+            <div class="sub-label">🚧 这是在避免</div>
+            <p>极端内卷、提前犬儒、自我否定</p>
+          </div>
+          <div class="lang-box">🗣️ "你已经尽力了，剩下的部分不全由你决定。"</div>
+        </div></div>
+      </div>
+      <div class="stage-dot">📚</div>
+      <div></div>
+    </div>
+
+    <!-- Stage 12-18 -->
+    <div class="stage s3">
+      <div></div>
+      <div class="stage-dot">🔥</div>
+      <div class="stage-card" data-card>
+        <div class="card-top" onclick="toggle(this)">
+          <h2>🚀 <span class="age-badge">12–18 岁</span> 身份、边界与独立</h2>
+          <span class="arrow">▾</span>
+        </div>
+        <div class="card-body"><div class="card-inner">
+          <div class="sub-section fear-box">
+            <div class="sub-label">🌱 最怕什么</div>
+            <ul>
+              <li>情绪被否定、想法被嘲讽</li>
+              <li>被要求独立但不给支持</li>
+            </ul>
+            <p style="margin-top:8px;font-weight:500;">最易形成：<em>"我必须自己扛，没人真的站在我这边。"</em></p>
+          </div>
+          <div class="sub-section role-box">
+            <div class="sub-label">🛡️ 你最关键的作用</div>
+            <p style="font-weight:600;margin-bottom:6px;">关系不退出。</p>
+            <ul>
+              <li>我不替你决定，但我不消失</li>
+              <li>我不同意你 ≠ 我拒绝你</li>
+              <li>允许混乱、摇摆、试错</li>
+            </ul>
+          </div>
+          <div class="sub-section build-box">
+            <div class="sub-label">🧠 你在给孩子建立什么</div>
+            <ul>
+              <li>边界感 — 不同也能共存</li>
+              <li>选择感 — 可以试，不是孤注一掷</li>
+              <li>求助能力 — 不是失败，是成熟</li>
+            </ul>
+          </div>
+          <div class="sub-section avoid-box">
+            <div class="sub-label">🚧 这是在避免</div>
+            <p>极端反叛、完全断联、深层孤独</p>
+          </div>
+          <div class="lang-box">🗣️ "你的人生是你的，但你不用一个人面对。"</div>
+        </div></div>
+      </div>
+    </div>
+
+  </div><!-- end timeline wrapper -->
+
+  <!-- Cross-stage principle -->
+  <div class="principle-section">
+    <div class="principle-card">
+      <h2>跨所有年龄段的代际止损原则</h2>
+      <div class="principle-pills">
+        <div class="principle-pill">
+          <span class="p-emoji">🫂</span>
+          不否认感受
+        </div>
+        <div class="principle-pill">
+          <span class="p-emoji">🛡️</span>
+          不人格化问题
+        </div>
+        <div class="principle-pill">
+          <span class="p-emoji">🔗</span>
+          不在最难时退出
+        </div>
+      </div>
+      <p class="principle-note">
+        做到这三点，你已经在实质性地切断<br>
+        很多人一生都没能逃开的链条。
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(header) {
+  header.closest('.stage-card').classList.toggle('open');
+}
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.stage-card').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

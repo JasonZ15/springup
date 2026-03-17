@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吼叫处理·冲突修复·边界实操手册</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f2;--bg2:#fff;--ink:#2a2520;--ink2:#6b6058;--ink3:#a09486;
+  --border:rgba(42,37,32,0.07);
+  --warm:#d97b2a;--coral:#d14e6a;--teal:#239488;--sky:#3e85cc;
+  --violet:#7e62b3;--green:#3da67a;--amber:#c9952a;
+  --r:14px;
+  --sh:0 2px 14px rgba(42,37,32,0.06);
+  --sh-lg:0 6px 28px rgba(42,37,32,0.11);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden;}
+
+.hero{text-align:center;padding:48px 24px 16px;position:relative;}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:clamp(22px,4.2vw,36px);font-weight:700;background:linear-gradient(135deg,var(--warm),var(--coral),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.hero .sub{font-size:14px;color:var(--ink2);max-width:500px;margin:0 auto;font-weight:300;}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 80px;}
+
+/* nav tabs */
+.tab-nav{
+  display:flex;gap:6px;margin:24px 0 0;
+  overflow-x:auto;padding-bottom:4px;
+  -webkit-overflow-scrolling:touch;
+}
+.tab-btn{
+  padding:10px 20px;border-radius:10px;border:1.5px solid var(--border);
+  background:var(--bg2);font-size:13px;font-weight:600;
+  cursor:pointer;white-space:nowrap;transition:all 0.25s;
+  color:var(--ink2);
+}
+.tab-btn:hover{border-color:var(--ink3);}
+.tab-btn.active{color:#fff;border-color:transparent;}
+.tb-1.active{background:var(--warm);}
+.tb-2.active{background:var(--teal);}
+.tb-3.active{background:var(--sky);}
+.tb-4.active{background:var(--coral);}
+
+.tab-panel{display:none;margin-top:20px;}
+.tab-panel.active{display:block;}
+
+/* shared card */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh);padding:24px;margin-bottom:16px;}
+.card h3{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+
+/* ===== TAB 1: Yelling handling ===== */
+.yell-principle{
+  background:linear-gradient(135deg,#2a2520,#3e342d);color:#faf8f5;
+  border-radius:14px;padding:20px 24px;margin-bottom:16px;text-align:center;
+  font-size:15px;font-weight:600;
+}
+.yell-principle em{color:var(--warm);font-style:normal;}
+
+/* steps vertical */
+.v-steps{display:flex;flex-direction:column;gap:0;}
+.v-step{display:grid;grid-template-columns:48px 1fr;gap:14px;position:relative;padding-bottom:20px;}
+.v-step:last-child{padding-bottom:0;}
+.v-step:not(:last-child)::before{content:'';position:absolute;left:23px;top:52px;bottom:0;width:2px;background:var(--border);}
+.v-num{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;}
+.v-body h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+.v-body p{font-size:13px;color:var(--ink2);}
+.v-example{background:rgba(0,0,0,0.03);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:8px;}
+.v-note{margin-top:8px;padding:8px 12px;border-radius:8px;border-left:3px solid;font-size:12px;font-weight:500;}
+
+/* co-regulation tip */
+.tip-box{
+  background:linear-gradient(135deg,rgba(35,148,136,0.06),rgba(35,148,136,0.02));
+  border:1px solid rgba(35,148,136,0.15);border-radius:14px;
+  padding:20px;margin-bottom:16px;display:flex;gap:14px;align-items:flex-start;
+}
+.tip-box .tip-icon{font-size:28px;flex-shrink:0;}
+.tip-box h4{font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;}
+.tip-box p{font-size:13px;color:var(--ink2);}
+
+/* ===== TAB 2: 3 intensity levels ===== */
+.intensity-grid{display:flex;flex-direction:column;gap:14px;}
+.intensity-card{
+  border-radius:14px;padding:22px;position:relative;overflow:hidden;
+  border:1px solid var(--border);background:var(--bg2);
+  display:grid;grid-template-columns:64px 1fr;gap:16px;
+  align-items:start;
+}
+@media(max-width:500px){.intensity-card{grid-template-columns:1fr;}}
+.int-badge{
+  width:64px;height:64px;border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;
+}
+.int-badge .ib-level{font-size:10px;letter-spacing:0.06em;opacity:0.85;}
+.int-badge .ib-icon{font-size:24px;}
+.int-content h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+.int-content p{font-size:13px;color:var(--ink2);margin-bottom:6px;}
+.int-content .int-when{font-size:12px;font-weight:600;margin-bottom:4px;}
+.int-content .int-say{
+  background:rgba(0,0,0,0.03);border-radius:8px;padding:8px 12px;
+  font-size:13px;font-style:italic;
+}
+.il-1 .int-badge{background:linear-gradient(135deg,var(--teal),#1e8278);}
+.il-1 h4{color:var(--teal);}
+.il-2 .int-badge{background:linear-gradient(135deg,var(--amber),#b58524);}
+.il-2 h4{color:var(--amber);}
+.il-3 .int-badge{background:linear-gradient(135deg,var(--coral),#b84058);}
+.il-3 h4{color:var(--coral);}
+
+.important-box{
+  background:#fff8f0;border:1px solid rgba(217,123,42,0.2);border-radius:12px;
+  padding:16px;margin-top:14px;margin-bottom:16px;
+}
+.important-box h4{font-size:14px;font-weight:700;color:var(--warm);margin-bottom:6px;}
+.important-box p{font-size:13px;color:var(--ink2);}
+
+/* ===== TAB 3: Post-conflict repair ===== */
+.repair-flow{display:flex;flex-direction:column;gap:0;margin-bottom:16px;}
+.repair-step{
+  display:grid;grid-template-columns:48px 1fr;gap:14px;
+  position:relative;padding-bottom:18px;
+}
+.repair-step:last-child{padding-bottom:0;}
+.repair-step:not(:last-child)::before{content:'';position:absolute;left:23px;top:52px;bottom:0;width:2px;background:var(--border);}
+.r-num{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.r-body h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+.r-body p{font-size:13px;color:var(--ink2);}
+.r-body .r-say{background:rgba(0,0,0,0.03);border-radius:8px;padding:8px 12px;font-size:13px;margin-top:6px;font-style:italic;}
+.r-body .r-purpose{font-size:12px;color:var(--teal);font-weight:500;margin-top:6px;}
+
+.signal-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  padding:20px;box-shadow:var(--sh);
+}
+.signal-card h4{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--sky);}
+.signal-list{display:flex;flex-wrap:wrap;gap:8px;}
+.signal-item{
+  background:rgba(62,133,204,0.06);border:1px solid rgba(62,133,204,0.12);
+  border-radius:10px;padding:8px 14px;font-size:13px;
+}
+
+.do-dont{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;
+}
+@media(max-width:540px){.do-dont{grid-template-columns:1fr;}}
+.dd-col{border-radius:12px;padding:18px;}
+.dd-do{background:#f0faf5;border:1px solid rgba(61,166,122,0.15);}
+.dd-do h4{color:var(--green);font-size:14px;font-weight:700;margin-bottom:8px;}
+.dd-dont{background:#fef0f0;border:1px solid rgba(209,78,106,0.15);}
+.dd-dont h4{color:var(--coral);font-size:14px;font-weight:700;margin-bottom:8px;}
+.dd-item{font-size:13px;color:var(--ink2);margin-bottom:4px;display:flex;align-items:flex-start;gap:6px;}
+
+/* ===== TAB 4: Won't spoil ===== */
+.three-things{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;
+}
+@media(max-width:600px){.three-things{grid-template-columns:1fr;}}
+.tt-item{
+  background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  padding:20px;text-align:center;box-shadow:var(--sh);
+}
+.tt-item .tt-num{
+  width:36px;height:36px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;
+  color:#fff;margin-bottom:10px;
+}
+.tt-item:nth-child(1) .tt-num{background:var(--violet);}
+.tt-item:nth-child(2) .tt-num{background:var(--teal);}
+.tt-item:nth-child(3) .tt-num{background:var(--warm);}
+.tt-item h4{font-size:14px;font-weight:700;margin-bottom:6px;}
+.tt-item p{font-size:13px;color:var(--ink2);}
+
+.spoil-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+@media(max-width:600px){.spoil-grid{grid-template-columns:1fr;}}
+.spoil-card{
+  background:var(--bg2);border:1px solid rgba(209,78,106,0.15);border-radius:14px;
+  padding:18px;position:relative;overflow:hidden;
+}
+.spoil-card::before{content:'✕';position:absolute;top:6px;right:10px;font-size:28px;font-weight:900;color:rgba(209,78,106,0.07);}
+.spoil-card .sc-label{font-size:11px;font-weight:700;color:var(--coral);letter-spacing:0.06em;margin-bottom:4px;}
+.spoil-card h4{font-size:14px;font-weight:700;margin-bottom:4px;}
+.spoil-card p{font-size:12px;color:var(--ink2);}
+.spoil-card .sc-learn{font-size:12px;color:var(--coral);font-weight:500;margin-top:6px;}
+
+.golden-rule{
+  background:linear-gradient(135deg,#2a2520,#3e342d);color:#faf8f5;
+  border-radius:16px;padding:28px;text-align:center;margin-top:20px;
+  box-shadow:var(--sh-lg);
+}
+.golden-rule h3{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;color:var(--green);margin-bottom:12px;}
+.golden-rule .gr-main{font-size:18px;font-weight:700;margin-bottom:6px;}
+.golden-rule .gr-sub{font-size:14px;opacity:0.7;}
+
+.success-indicators{margin-top:20px;}
+.success-indicators h3{font-size:16px;font-weight:700;margin-bottom:12px;color:var(--green);}
+.si-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:500px){.si-grid{grid-template-columns:1fr;}}
+.si-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg2);border:1px solid rgba(61,166,122,0.15);
+  border-radius:10px;padding:12px 16px;font-size:13px;
+}
+.si-check{
+  width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green),#2e9468);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:11px;flex-shrink:0;
+}
+
+/* core quote */
+.core-quote{
+  margin-top:28px;text-align:center;
+  padding:32px 24px;
+  border-radius:18px;
+  background:var(--bg2);border:1px solid var(--border);box-shadow:var(--sh);
+}
+.core-quote blockquote{
+  font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;
+  background:linear-gradient(135deg,var(--warm),var(--coral),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;line-height:1.8;
+}
+.core-quote .cq-sub{font-size:13px;color:var(--ink3);}
+
+/* fade */
+.fade{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.fade.vis{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>吼叫处理 · 冲突修复 · 边界实操手册</h1>
+  <p class="sub">从当下处理到事后修复，一套完整的实操框架</p>
+</div>
+
+<div class="wrap">
+
+<!-- Tab nav -->
+<div class="tab-nav">
+  <div class="tab-btn tb-1 active" onclick="switchTab(0)">🔥 吼叫当下怎么做</div>
+  <div class="tab-btn tb-2" onclick="switchTab(1)">📊 暂停的三种强度</div>
+  <div class="tab-btn tb-3" onclick="switchTab(2)">🩹 冲突后怎么修复</div>
+  <div class="tab-btn tb-4" onclick="switchTab(3)">🤔 会不会惯坏？</div>
+</div>
+
+<!-- ========== TAB 1 ========== -->
+<div class="tab-panel active" id="tp0">
+
+  <div class="yell-principle fade">
+    "你不要这样！！！"（吼叫）通常是<em>情绪失控</em>，不一定是攻击。<br>
+    处理方式：<em>允许内容 + 规范方式</em>。
+  </div>
+
+  <div class="card fade">
+    <h3>🛠️ 当下处理四步</h3>
+    <div class="v-steps">
+      <div class="v-step">
+        <div class="v-num" style="background:var(--teal);">1</div>
+        <div class="v-body">
+          <h4 style="color:var(--teal);">先接情绪</h4>
+          <p>让孩子知道你听到了。语气要低、慢、稳。</p>
+          <div class="v-example">"你很生气。" · "你不喜欢我这样。"</div>
+        </div>
+      </div>
+      <div class="v-step">
+        <div class="v-num" style="background:var(--warm);">2</div>
+        <div class="v-body">
+          <h4 style="color:var(--warm);">指出方式问题</h4>
+          <p>只纠正方式，不否定感受。</p>
+          <div class="v-example">"但我们不需要用吼的。" · "可以说'不要这样'，但不要吼。"</div>
+        </div>
+      </div>
+      <div class="v-step">
+        <div class="v-num" style="background:var(--sky);">3</div>
+        <div class="v-body">
+          <h4 style="color:var(--sky);">示范正确表达</h4>
+          <p>给一个简单的替代版本。</p>
+          <div class="v-example">"你可以说：'不要这样。'" · "'我不喜欢这样。'"</div>
+        </div>
+      </div>
+      <div class="v-step">
+        <div class="v-num" style="background:var(--violet);">4</div>
+        <div class="v-body">
+          <h4 style="color:var(--violet);">如果继续吼 → 暂停互动</h4>
+          <p>不是惩罚，只是暂停沟通。</p>
+          <div class="v-example">"等你用正常声音说，我会听。"（然后停止讨论）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box fade">
+    <div class="tip-icon">🎯</div>
+    <div>
+      <h4>Co-regulation 共调节技巧</h4>
+      <p>孩子吼时，你刻意降低音量，很平静地说："我听不懂吼叫的声音。" 孩子的大脑会自然开始降低音量匹配你。</p>
+    </div>
+  </div>
+
+  <div class="card fade">
+    <h3>🧠 孩子学到三件事</h3>
+    <div class="three-things" style="margin:0;">
+      <div class="tt-item"><div class="tt-num">1</div><h4>情绪可以表达</h4><p>感受本身没有错</p></div>
+      <div class="tt-item"><div class="tt-num">2</div><h4>吼叫没有效果</h4><p>不会让事情更快解决</p></div>
+      <div class="tt-item"><div class="tt-num">3</div><h4>冷静说话更有效</h4><p>好的方式得到回应</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TAB 2 ========== -->
+<div class="tab-panel" id="tp1">
+
+  <div class="card fade">
+    <h3>📊 暂停互动的三种强度</h3>
+    <p style="font-size:13px;color:var(--ink2);margin-bottom:16px;">关键不是物理离开，而是暂时停止回应不合适的表达方式。</p>
+    <div class="intensity-grid">
+
+      <div class="intensity-card il-1">
+        <div class="int-badge"><span class="ib-level">轻度</span><span class="ib-icon">⏸️</span></div>
+        <div class="int-content">
+          <h4>暂停回应（最常用）</h4>
+          <div class="int-when">📌 适用：普通吼叫、语气不好</div>
+          <p>你还在原地，但不继续对话。不再回应内容，做自己的事，等他重新表达。</p>
+          <div class="int-say">"等你用正常声音说，我会听。"</div>
+        </div>
+      </div>
+
+      <div class="intensity-card il-2">
+        <div class="int-badge"><span class="ib-level">中度</span><span class="ib-icon">🔄</span></div>
+        <div class="int-content">
+          <h4>结束当前互动</h4>
+          <div class="int-when">📌 适用：持续吼叫、不断升级</div>
+          <p>不再继续谈这个问题，转去做别的。可以还在同一个房间。</p>
+          <div class="int-say">"现在我们先停一下，等你冷静一点再说。"</div>
+        </div>
+      </div>
+
+      <div class="intensity-card il-3">
+        <div class="int-badge"><span class="ib-level">较强</span><span class="ib-icon">🚪</span></div>
+        <div class="int-content">
+          <h4>短暂走开</h4>
+          <div class="int-when">📌 适用：持续攻击、打人、扔东西、完全失控</div>
+          <p>离开几分钟。不是惩罚，而是保护边界。</p>
+          <div class="int-say">"我不会在被这样对待时继续待在这里。等你冷静我们再说。"</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="important-box fade">
+    <h4>⚠️ 走开 ≠ 冷处理孩子</h4>
+    <p>你不是在说"我不管你了"，而是"我愿意沟通，但不能在这种方式下沟通。"</p>
+  </div>
+
+  <div class="card fade">
+    <h3>🔑 两个使用关键</h3>
+    <div class="do-dont">
+      <div class="dd-col dd-do">
+        <h4>✅ 要做</h4>
+        <div class="dd-item"><span>•</span> 提前说规则，孩子才知道发生什么</div>
+        <div class="dd-item"><span>•</span> 孩子一旦调整表达，马上回应</div>
+        <div class="dd-item"><span>•</span> 保持暂停时的安静和稳定</div>
+      </div>
+      <div class="dd-col dd-dont">
+        <h4>🚫 不要做</h4>
+        <div class="dd-item"><span>•</span> 一边暂停，一边继续讲道理</div>
+        <div class="dd-item"><span>•</span> 暂停时间过长变成冷暴力</div>
+        <div class="dd-item"><span>•</span> 给错误表达大量注意力</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TAB 3 ========== -->
+<div class="tab-panel" id="tp2">
+
+  <div class="card fade">
+    <h3>🩹 冲突后的三步修复</h3>
+    <p style="font-size:13px;color:var(--ink2);margin-bottom:16px;">原则：不翻旧账，但也不完全忽略。</p>
+    <div class="repair-flow">
+
+      <div class="repair-step">
+        <div class="r-num" style="background:rgba(61,166,122,0.1);">🤝</div>
+        <div class="r-body">
+          <h4 style="color:var(--green);">① 先正常回应</h4>
+          <p>孩子用正常语气说话了→你正常回应。不冷脸、不故意不理。</p>
+          <div class="r-say">"我看到了。" · 正常对话</div>
+          <div class="r-purpose">→ 告诉孩子：关系是安全的，可以重新开始</div>
+        </div>
+      </div>
+
+      <div class="repair-step">
+        <div class="r-num" style="background:rgba(201,149,42,0.1);">💬</div>
+        <div class="r-body">
+          <h4 style="color:var(--amber);">② 轻轻提醒边界（很短）</h4>
+          <p>一句简短提醒，不责备、不说很多。</p>
+          <div class="r-say">"刚才你很生气，还用很大声音说话。"</div>
+          <div class="r-purpose">→ 让孩子知道哪里需要调整</div>
+        </div>
+      </div>
+
+      <div class="repair-step">
+        <div class="r-num" style="background:rgba(62,133,204,0.1);">📝</div>
+        <div class="r-body">
+          <h4 style="color:var(--sky);">③ 给正确表达的版本</h4>
+          <p>补一句示范，然后结束这个话题。</p>
+          <div class="r-say">"下次可以说'不要这样'，不用吼。"</div>
+          <div class="r-purpose">→ 教技能，而不是追究</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="signal-card fade">
+    <h4>👀 孩子准备好修复的信号</h4>
+    <div class="signal-list">
+      <div class="signal-item">语气恢复正常</div>
+      <div class="signal-item">表情放松</div>
+      <div class="signal-item">开始聊别的事情</div>
+      <div class="signal-item">主动靠近你</div>
+    </div>
+    <p style="font-size:13px;color:var(--ink2);margin-top:10px;">这是孩子天然的修复能力。你接住这个修复，关系会更稳。</p>
+  </div>
+
+  <div class="do-dont fade">
+    <div class="dd-col dd-do">
+      <h4>✅ 为什么不追究</h4>
+      <div class="dd-item"><span>•</span> 孩子已从情绪脑回到理性脑</div>
+      <div class="dd-item"><span>•</span> 继续追究会把他拉回情绪里</div>
+      <div class="dd-item"><span>•</span> 一句提醒足以建立规则</div>
+    </div>
+    <div class="dd-col dd-dont">
+      <h4>🚫 为什么不完全忽略</h4>
+      <div class="dd-item"><span>•</span> 完全不提，孩子不知道调整什么</div>
+      <div class="dd-item"><span>•</span> 需要一句提醒 + 一个示范</div>
+      <div class="dd-item"><span>•</span> 轻点一下就够</div>
+    </div>
+  </div>
+
+  <div class="core-quote fade">
+    <blockquote>亲子关系最重要的不是永远不冲突，<br>而是冲突之后能很快修复。</blockquote>
+    <p class="cq-sub">孩子跑回来像没事一样说话，就是天然的修复能力。</p>
+  </div>
+</div>
+
+<!-- ========== TAB 4 ========== -->
+<div class="tab-panel" id="tp3">
+
+  <div class="card fade">
+    <h3>🧩 为什么不会惯坏：过程中已经发生了三件事</h3>
+    <div class="three-things">
+      <div class="tt-item">
+        <div class="tt-num">1</div>
+        <h4>不合适的表达没得到回应</h4>
+        <p>大脑学到：这种方式不会推动事情发展</p>
+      </div>
+      <div class="tt-item">
+        <div class="tt-num">2</div>
+        <h4>关系没有被破坏</h4>
+        <p>调整表达后关系恢复——在教"修复关系"的能力</p>
+      </div>
+      <div class="tt-item">
+        <div class="tt-num">3</div>
+        <h4>你轻轻提醒了边界</h4>
+        <p>一句提醒 + 一个示范，规则逐渐建立</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card fade">
+    <h3 style="color:var(--coral);">🚨 真正会惯坏孩子的三种情况</h3>
+    <div class="spoil-grid">
+      <div class="spoil-card">
+        <div class="sc-label">情况 1</div>
+        <h4>吼完还是得到结果</h4>
+        <p>孩子吼 → 父母立刻满足要求</p>
+        <div class="sc-learn">→ 学到：情绪越大越有效</div>
+      </div>
+      <div class="spoil-card">
+        <div class="sc-label">情况 2</div>
+        <h4>父母情绪爆炸</h4>
+        <p>训很久、吼回去、威胁</p>
+        <div class="sc-learn">→ 学到：冲突就是权力斗争</div>
+      </div>
+      <div class="spoil-card">
+        <div class="sc-label">情况 3</div>
+        <h4>父母冷处理很久</h4>
+        <p>孩子来修复关系，父母继续冷脸</p>
+        <div class="sc-learn">→ 学到：关系是不安全的</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="golden-rule fade">
+    <h3>一句话核心原则</h3>
+    <div class="gr-main">不好的方式不被回应，好的方式马上被回应。</div>
+    <div class="gr-sub">孩子会慢慢发现：好好说话效率更高。</div>
+  </div>
+
+  <div class="success-indicators fade">
+    <h3>📈 你做对了的信号</h3>
+    <div class="si-grid">
+      <div class="si-item"><span class="si-check">✓</span>吼叫次数慢慢减少</div>
+      <div class="si-item"><span class="si-check">✓</span>情绪恢复越来越快</div>
+      <div class="si-item"><span class="si-check">✓</span>愿意重新说一遍</div>
+      <div class="si-item"><span class="si-check">✓</span>更愿意沟通</div>
+    </div>
+    <p style="font-size:13px;color:var(--ink2);margin-top:10px;text-align:center;">这就是情绪调节能力在成长。</p>
+  </div>
+
+</div><!-- end tab 4 -->
+
+</div><!-- end wrap -->
+
+<script>
+function switchTab(i){
+  document.querySelectorAll('.tab-btn').forEach((b,idx)=>{b.classList.toggle('active',idx===i);});
+  document.querySelectorAll('.tab-panel').forEach((p,idx)=>{p.classList.toggle('active',idx===i);});
+  // trigger fade for newly visible
+  setTimeout(()=>{
+    document.querySelectorAll('.tab-panel.active .fade:not(.vis)').forEach(el=>{
+      const rect=el.getBoundingClientRect();
+      if(rect.top<window.innerHeight) el.classList.add('vis');
+    });
+  },50);
+}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.08});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

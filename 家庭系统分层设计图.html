@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0–18岁 家庭系统分层设计图</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --bg2: #161922;
+  --bg3: #1c2030;
+  --ink: #e4e2de;
+  --ink-dim: #8a8a95;
+  --ink-mute: #55566a;
+  --amber: #e8a44a;
+  --rose: #e05577;
+  --blue: #4d8fe0;
+  --purple: #9b72cf;
+  --green: #45b88a;
+  --card: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.07);
+  --glow-amber: rgba(232,164,74,0.12);
+  --glow-rose: rgba(224,85,119,0.12);
+  --glow-blue: rgba(77,143,224,0.12);
+  --glow-purple: rgba(155,114,207,0.12);
+  --r: 14px;
+  --mono: 'JetBrains Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Noto Sans SC',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ── Hero ── */
+.hero {
+  text-align:center;
+  padding:56px 24px 20px;
+  position:relative;
+}
+.hero::before {
+  content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(232,164,74,0.06) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero h1 {
+  font-family:'Noto Serif SC',serif;
+  font-size:clamp(24px,4.5vw,40px);
+  font-weight:700;
+  letter-spacing:0.03em;
+  background:linear-gradient(135deg,var(--amber),var(--rose),var(--blue),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:10px;
+}
+.hero .sub { font-size:14px;color:var(--ink-dim);max-width:480px;margin:0 auto;font-weight:300; }
+
+/* ── Principle bar ── */
+.principle-bar {
+  max-width:860px;margin:28px auto 0;padding:0 24px;
+}
+.principle-inner {
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:20px 28px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.principle-inner .label {
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--amber);
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.principle-inner .rule {
+  font-size:15px;font-weight:500;flex:1;min-width:200px;
+}
+.principle-inner .rule em { color:var(--amber);font-style:normal;font-weight:700; }
+
+/* ── Control slider ── */
+.control-section {
+  max-width:860px;margin:32px auto 0;padding:0 24px;
+}
+.control-card {
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:28px;
+}
+.control-title {
+  font-family:var(--mono);font-size:12px;color:var(--ink-dim);
+  letter-spacing:0.08em;text-transform:uppercase;margin-bottom:20px;
+  text-align:center;
+}
+.control-bars { display:flex;flex-direction:column;gap:14px; }
+.bar-row {
+  display:grid;
+  grid-template-columns:90px 1fr 50px;
+  align-items:center;
+  gap:12px;
+}
+@media(max-width:500px){ .bar-row{grid-template-columns:70px 1fr 40px;} }
+.bar-label {
+  font-size:13px;font-weight:600;text-align:right;
+}
+.bar-track {
+  height:28px;
+  background:var(--bg);
+  border-radius:8px;
+  position:relative;
+  overflow:hidden;
+}
+.bar-fill {
+  height:100%;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;
+  transition:width 0.8s cubic-bezier(0.25,0.8,0.25,1);
+  position:relative;
+}
+.bar-fill .fill-label {
+  position:absolute;right:8px;
+  font-size:10px;opacity:0.8;
+}
+.bar-pct {
+  font-family:var(--mono);font-size:13px;font-weight:700;
+  text-align:left;
+}
+.b-amber .bar-fill { background:linear-gradient(90deg,var(--amber),#d4903a); }
+.b-amber .bar-pct { color:var(--amber); }
+.b-rose .bar-fill { background:linear-gradient(90deg,var(--rose),#c94060); }
+.b-rose .bar-pct { color:var(--rose); }
+.b-blue .bar-fill { background:linear-gradient(90deg,var(--blue),#3a74c0); }
+.b-blue .bar-pct { color:var(--blue); }
+.b-purple .bar-fill { background:linear-gradient(90deg,var(--purple),#7c58b0); }
+.b-purple .bar-pct { color:var(--purple); }
+.b-green .bar-fill { background:linear-gradient(90deg,var(--green),#36966e); }
+.b-green .bar-pct { color:var(--green); }
+
+.bar-legend {
+  display:flex;justify-content:space-between;
+  margin-top:12px;
+  font-size:11px;color:var(--ink-mute);
+  font-family:var(--mono);
+}
+
+/* ── Role tags ── */
+.role-strip {
+  max-width:860px;margin:28px auto 0;padding:0 24px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+}
+@media(max-width:600px){ .role-strip{grid-template-columns:1fr 1fr;} }
+.role-tag {
+  text-align:center;
+  padding:14px 8px;
+  border-radius:var(--r);
+  border:1px solid var(--border);
+  background:var(--bg2);
+}
+.role-tag .age { font-family:var(--mono);font-size:11px;letter-spacing:0.06em;margin-bottom:4px; }
+.role-tag .role { font-size:16px;font-weight:700; }
+.role-tag:nth-child(1) { border-color:rgba(232,164,74,0.25); }
+.role-tag:nth-child(1) .age { color:var(--amber); }
+.role-tag:nth-child(1) .role { color:var(--amber); }
+.role-tag:nth-child(2) { border-color:rgba(224,85,119,0.25); }
+.role-tag:nth-child(2) .age { color:var(--rose); }
+.role-tag:nth-child(2) .role { color:var(--rose); }
+.role-tag:nth-child(3) { border-color:rgba(77,143,224,0.25); }
+.role-tag:nth-child(3) .age { color:var(--blue); }
+.role-tag:nth-child(3) .role { color:var(--blue); }
+.role-tag:nth-child(4) { border-color:rgba(155,114,207,0.25); }
+.role-tag:nth-child(4) .age { color:var(--purple); }
+.role-tag:nth-child(4) .role { color:var(--purple); }
+
+/* ── Container ── */
+.container { max-width:860px;margin:0 auto;padding:0 24px 80px; }
+
+/* ── Stage cards ── */
+.stage-section { margin-top:44px; }
+.stage-header {
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:18px;
+  cursor:pointer;user-select:none;
+}
+.stage-dot {
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.stage-header h2 {
+  font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;
+}
+.stage-header .toggle-arrow {
+  margin-left:auto;font-size:16px;color:var(--ink-mute);
+  transition:transform 0.3s;
+}
+.stage-section.open .toggle-arrow { transform:rotate(180deg); }
+.stage-body {
+  max-height:0;overflow:hidden;transition:max-height 0.5s ease;
+}
+.stage-section.open .stage-body { max-height:2000px; }
+
+/* goal banner */
+.goal-banner {
+  border-radius:12px;
+  padding:16px 20px;
+  margin-bottom:16px;
+  font-size:15px;font-weight:600;
+  display:flex;align-items:center;gap:10px;
+}
+.goal-banner .g-icon { font-size:22px; }
+
+/* design points */
+.design-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:16px;
+}
+@media(max-width:600px){ .design-grid{grid-template-columns:1fr;} }
+.design-point {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+}
+.design-point .dp-num {
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  letter-spacing:0.08em;margin-bottom:8px;
+}
+.design-point h4 { font-size:15px;font-weight:700;margin-bottom:8px; }
+.design-point ul { padding-left:16px;font-size:13px;color:var(--ink-dim); }
+.design-point li { margin-bottom:3px; }
+.design-point p { font-size:13px;color:var(--ink-dim); }
+.design-point .note {
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.03);
+  border-left:3px solid;
+  font-size:12px;
+  font-family:var(--mono);
+}
+
+/* colors per stage */
+.s-amber .stage-dot { background:var(--glow-amber); }
+.s-amber h2 { color:var(--amber); }
+.s-amber .goal-banner { background:var(--glow-amber);color:var(--amber); }
+.s-amber .dp-num { color:var(--amber); }
+.s-amber .note { border-color:var(--amber);color:var(--amber); }
+
+.s-rose .stage-dot { background:var(--glow-rose); }
+.s-rose h2 { color:var(--rose); }
+.s-rose .goal-banner { background:var(--glow-rose);color:var(--rose); }
+.s-rose .dp-num { color:var(--rose); }
+.s-rose .note { border-color:var(--rose);color:var(--rose); }
+
+.s-blue .stage-dot { background:var(--glow-blue); }
+.s-blue h2 { color:var(--blue); }
+.s-blue .goal-banner { background:var(--glow-blue);color:var(--blue); }
+.s-blue .dp-num { color:var(--blue); }
+.s-blue .note { border-color:var(--blue);color:var(--blue); }
+
+.s-purple .stage-dot { background:var(--glow-purple); }
+.s-purple h2 { color:var(--purple); }
+.s-purple .goal-banner { background:var(--glow-purple);color:var(--purple); }
+.s-purple .dp-num { color:var(--purple); }
+.s-purple .note { border-color:var(--purple);color:var(--purple); }
+
+/* ── Mismatch section ── */
+.mismatch-section { margin-top:44px; }
+.mismatch-title {
+  font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;
+  margin-bottom:16px;color:var(--rose);
+  display:flex;align-items:center;gap:10px;
+}
+.mismatch-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+@media(max-width:600px){ .mismatch-grid{grid-template-columns:1fr;} }
+.mismatch-card {
+  background:var(--bg2);
+  border:1px solid rgba(224,85,119,0.15);
+  border-radius:var(--r);
+  padding:20px;
+  position:relative;overflow:hidden;
+}
+.mismatch-card::before {
+  content:'✕';position:absolute;top:8px;right:12px;
+  font-size:32px;font-weight:900;color:rgba(224,85,119,0.08);
+}
+.mismatch-card .mc-stage {
+  font-family:var(--mono);font-size:11px;color:var(--rose);
+  letter-spacing:0.06em;margin-bottom:6px;
+}
+.mismatch-card h4 { font-size:14px;font-weight:700;margin-bottom:6px; }
+.mismatch-card p { font-size:13px;color:var(--ink-dim); }
+.mismatch-card .essence {
+  margin-top:10px;font-family:var(--mono);font-size:11px;
+  color:var(--ink-mute);
+}
+
+/* ── Success criteria ── */
+.success-section { margin-top:44px; }
+.success-card {
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  border:1px solid rgba(69,184,138,0.2);
+  border-radius:18px;
+  padding:32px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.success-card::before {
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(69,184,138,0.08),transparent 70%);
+}
+.success-card h3 {
+  font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;
+  color:var(--green);margin-bottom:20px;
+}
+.success-checks {
+  display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
+  margin-bottom:24px;
+}
+.success-check {
+  background:rgba(69,184,138,0.08);
+  border:1px solid rgba(69,184,138,0.15);
+  border-radius:12px;
+  padding:14px 22px;
+  font-size:14px;font-weight:500;
+  display:flex;align-items:center;gap:8px;
+}
+.success-check .sc-icon { color:var(--green);font-size:18px; }
+
+/* ── Final quote ── */
+.final-quote {
+  margin-top:40px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:36px 28px;
+  text-align:center;
+}
+.final-quote blockquote {
+  font-family:'Noto Serif SC',serif;
+  font-size:19px;font-weight:700;
+  line-height:1.8;
+  background:linear-gradient(135deg,var(--amber),var(--rose),var(--blue),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:12px;
+}
+.final-quote .fq-sub {
+  font-size:14px;color:var(--ink-mute);
+}
+
+/* ── Scroll fade ── */
+.fade-up {
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+}
+.fade-up.vis { opacity:1;transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>0–18 岁 家庭系统分层设计</h1>
+  <p class="sub">工程视角：每个阶段的目标、设计重点与控制权转移</p>
+</div>
+
+<!-- Principle -->
+<div class="principle-bar fade-up">
+  <div class="principle-inner">
+    <span class="label">总原则</span>
+    <span class="rule">年龄越小，设计 <em>安全</em>；年龄越大，设计 <em>判断权</em>。</span>
+  </div>
+</div>
+
+<!-- Role strip -->
+<div class="role-strip fade-up">
+  <div class="role-tag"><div class="age">0–3 幼儿期</div><div class="role">父母 = 系统</div></div>
+  <div class="role-tag"><div class="age">3–6 童年期</div><div class="role">父母 = 规则</div></div>
+  <div class="role-tag"><div class="age">6–12 学龄期</div><div class="role">父母 = 边界</div></div>
+  <div class="role-tag"><div class="age">12–18 青春期</div><div class="role">父母 = 后盾</div></div>
+</div>
+
+<!-- Control bars -->
+<div class="control-section fade-up">
+  <div class="control-card">
+    <div class="control-title">父母控制权比例 — 随年龄递减</div>
+    <div class="control-bars">
+      <div class="bar-row b-amber">
+        <span class="bar-label">0–3 岁</span>
+        <div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div>
+        <span class="bar-pct">90%</span>
+      </div>
+      <div class="bar-row b-rose">
+        <span class="bar-label">3–6 岁</span>
+        <div class="bar-track"><div class="bar-fill" style="width:70%;"></div></div>
+        <span class="bar-pct">70%</span>
+      </div>
+      <div class="bar-row b-blue">
+        <span class="bar-label">6–12 岁</span>
+        <div class="bar-track"><div class="bar-fill" style="width:50%;"></div></div>
+        <span class="bar-pct">50%</span>
+      </div>
+      <div class="bar-row b-purple">
+        <span class="bar-label">12–18 岁</span>
+        <div class="bar-track"><div class="bar-fill" style="width:30%;"></div></div>
+        <span class="bar-pct">30%</span>
+      </div>
+      <div class="bar-row b-green">
+        <span class="bar-label">成年前</span>
+        <div class="bar-track"><div class="bar-fill" style="width:10%;"></div></div>
+        <span class="bar-pct">10%</span>
+      </div>
+    </div>
+    <div class="bar-legend">
+      <span>← 孩子自主权增加</span>
+      <span>📌 比例不下降 → 青春期一定爆</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Stage 1: 0-3 -->
+  <div class="stage-section s-amber open fade-up" data-stage>
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-dot">🍼</div>
+      <h2>0–3 岁：安全感优先</h2>
+      <span class="toggle-arrow">▾</span>
+    </div>
+    <div class="stage-body">
+      <div class="goal-banner"><span class="g-icon">🎯</span>核心目标：建立"世界是安全的"</div>
+      <div class="design-grid">
+        <div class="design-point">
+          <div class="dp-num">DESIGN 01</div>
+          <h4>稳定感 &gt; 规则</h4>
+          <ul>
+            <li>情绪及时回应</li>
+            <li>安全依恋</li>
+            <li>可预期照料</li>
+          </ul>
+          <div class="note">孩子不学逻辑，只学：世界是否可靠、我是否值得被回应</div>
+        </div>
+        <div class="design-point">
+          <div class="dp-num">DESIGN 02</div>
+          <h4>不做"情绪惩罚"</h4>
+          <p>孩子哭闹不是操控，是表达。这个阶段不要过度讲道理。</p>
+          <div class="note">📌 如果这一层不稳，后面所有阶段都会有补丁</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 2: 3-6 -->
+  <div class="stage-section s-rose fade-up" data-stage>
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-dot">🧸</div>
+      <h2>3–6 岁：边界与因果</h2>
+      <span class="toggle-arrow">▾</span>
+    </div>
+    <div class="stage-body">
+      <div class="goal-banner"><span class="g-icon">🎯</span>核心目标：建立"边界与因果"</div>
+      <div class="design-grid">
+        <div class="design-point">
+          <div class="dp-num">DESIGN 01</div>
+          <h4>清晰规则（少而稳定）</h4>
+          <ul>
+            <li>可以做什么</li>
+            <li>不可以做什么</li>
+            <li>违反有什么自然后果</li>
+          </ul>
+          <div class="note">规则与情绪无关，不随父母心情变化</div>
+        </div>
+        <div class="design-point">
+          <div class="dp-num">DESIGN 02</div>
+          <h4>开始教"后果"（不是羞辱）</h4>
+          <ul>
+            <li>玩具乱扔 → 收起来</li>
+            <li>打人 → 暂停游戏</li>
+          </ul>
+          <div class="note">📌 不贴人格标签</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 3: 6-12 -->
+  <div class="stage-section s-blue fade-up" data-stage>
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-dot">📚</div>
+      <h2>6–12 岁：能力与责任</h2>
+      <span class="toggle-arrow">▾</span>
+    </div>
+    <div class="stage-body">
+      <div class="goal-banner"><span class="g-icon">🎯</span>核心目标：建立"能力与责任"（系统首次复杂化）</div>
+      <div class="design-grid">
+        <div class="design-point">
+          <div class="dp-num">DESIGN 01</div>
+          <h4>从"服从"转向"参与"</h4>
+          <ul>
+            <li>规则讨论</li>
+            <li>任务分工</li>
+            <li>允许表达不同意见</li>
+          </ul>
+        </div>
+        <div class="design-point">
+          <div class="dp-num">DESIGN 02</div>
+          <h4>允许可控失败</h4>
+          <ul>
+            <li>作业忘带</li>
+            <li>比赛失利</li>
+            <li>朋友冲突</li>
+          </ul>
+          <p style="margin-top:6px;">不立刻替他解决，陪他分析。</p>
+        </div>
+        <div class="design-point" style="grid-column:1/-1;">
+          <div class="dp-num">DESIGN 03</div>
+          <h4>教决策思维</h4>
+          <p>问问题：你觉得会发生什么？你想承担哪种结果？</p>
+          <div class="note">📌 开始从"执行系统"转向"判断系统"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 4: 12-18 -->
+  <div class="stage-section s-purple fade-up" data-stage>
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-dot">🔥</div>
+      <h2>12–18 岁：判断与独立</h2>
+      <span class="toggle-arrow">▾</span>
+    </div>
+    <div class="stage-body">
+      <div class="goal-banner"><span class="g-icon">🎯</span>核心目标：建立"独立判断系统"（多数家庭崩溃段）</div>
+      <div class="design-grid">
+        <div class="design-point">
+          <div class="dp-num">DESIGN 01</div>
+          <h4>权力必须下放</h4>
+          <ul>
+            <li>时间管理</li>
+            <li>社交选择</li>
+            <li>兴趣发展</li>
+          </ul>
+          <p style="margin-top:6px;">你不再是控制器，而是边界管理员。</p>
+        </div>
+        <div class="design-point">
+          <div class="dp-num">DESIGN 02</div>
+          <h4>从"对错"转向"后果"</h4>
+          <p>不争"谁赢"。<br>问：你准备承担什么？如果失败，下一步呢？</p>
+        </div>
+        <div class="design-point" style="grid-column:1/-1;">
+          <div class="dp-num">DESIGN 03</div>
+          <h4>关系优先于规则</h4>
+          <p>青春期最重要的是：冲突后，孩子是否还愿意回来。</p>
+          <div class="note">📌 如果关系断了，规则全部失效</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mismatch -->
+  <div class="mismatch-section fade-up">
+    <div class="mismatch-title">🚧 最容易犯的"阶段错配"</div>
+    <div class="mismatch-grid">
+      <div class="mismatch-card">
+        <div class="mc-stage">幼儿期</div>
+        <h4>讲太多道理</h4>
+        <p>0–3 岁不学逻辑，只学安全感。道理是无效输入。</p>
+        <div class="essence">→ 系统没有升级</div>
+      </div>
+      <div class="mismatch-card">
+        <div class="mc-stage">小学期</div>
+        <h4>仍靠恐惧控制</h4>
+        <p>6–12 岁该转向参与和决策，恐惧让系统停滞。</p>
+        <div class="essence">→ 系统没有升级</div>
+      </div>
+      <div class="mismatch-card">
+        <div class="mc-stage">青春期</div>
+        <h4>还在争输赢</h4>
+        <p>12–18 岁需要关系优先，争赢只会让系统崩溃。</p>
+        <div class="essence">→ 系统没有升级</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div class="success-section fade-up">
+    <div class="success-card">
+      <h3>✅ 系统成功的判断标准 — 孩子 18 岁时</h3>
+      <div class="success-checks">
+        <div class="success-check"><span class="sc-icon">💭</span>遇到问题会思考</div>
+        <div class="success-check"><span class="sc-icon">🎒</span>愿意承担后果</div>
+        <div class="success-check"><span class="sc-icon">🔗</span>会回来沟通</div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-mute);">不是看听不听话、成绩如何——而是他能不能自我运行。</p>
+    </div>
+  </div>
+
+  <!-- Final -->
+  <div class="final-quote fade-up">
+    <blockquote>父母不是在培养"乖孩子"，<br>而是在培养"未来能自我运行的人"。</blockquote>
+    <p class="fq-sub">阶段变了，设计必须变。</p>
+  </div>
+
+</div>
+
+<script>
+function toggleStage(header) {
+  header.closest('.stage-section').classList.toggle('open');
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold:0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

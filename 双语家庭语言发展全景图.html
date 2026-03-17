@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双语家庭语言发展全景图</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4f1;--bg2:#fff;--ink:#2a2520;--ink2:#6b6058;--ink3:#a09486;
+  --border:rgba(42,37,32,0.07);
+  --indigo:#4558a8;--teal:#1a8c7e;--warm:#d07a2e;--coral:#cc4d68;
+  --violet:#7b5cad;--green:#3a9e72;--sky:#3580c4;--amber:#bb8a24;
+  --r:14px;--sh:0 2px 14px rgba(42,37,32,0.06);--sh-lg:0 6px 28px rgba(42,37,32,0.11);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden;}
+
+.hero{text-align:center;padding:48px 24px 16px;}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:clamp(22px,4.2vw,36px);font-weight:700;background:linear-gradient(135deg,var(--indigo),var(--teal),var(--warm));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.hero .sub{font-size:14px;color:var(--ink2);max-width:520px;margin:0 auto;font-weight:300;}
+
+.wrap{max-width:880px;margin:0 auto;padding:0 24px 80px;}
+
+/* tabs */
+.tab-nav{display:flex;gap:6px;margin:24px 0 0;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;}
+.tab-btn{padding:10px 18px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg2);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 0.25s;color:var(--ink2);}
+.tab-btn:hover{border-color:var(--ink3);}
+.tab-btn.active{color:#fff;border-color:transparent;}
+.tb-1.active{background:var(--indigo);}
+.tb-2.active{background:var(--teal);}
+.tb-3.active{background:var(--warm);}
+.tb-4.active{background:var(--coral);}
+.tb-5.active{background:var(--violet);}
+
+.tab-panel{display:none;margin-top:20px;}
+.tab-panel.active{display:block;}
+
+/* shared */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh);padding:24px;margin-bottom:16px;}
+.card h3{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin:28px 0 14px;}
+.sec-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.sec-head h2{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;}
+
+/* principle banner */
+.principle{background:linear-gradient(135deg,#2a2520,#3e342d);color:#faf8f5;border-radius:14px;padding:20px 24px;margin-bottom:16px;text-align:center;font-size:15px;font-weight:500;line-height:1.8;}
+.principle em{color:var(--warm);font-style:normal;font-weight:700;}
+
+/* model cards */
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:640px){.model-grid{grid-template-columns:1fr;}}
+.model-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--sh);text-align:center;transition:transform 0.2s,box-shadow 0.2s;}
+.model-card:hover{transform:translateY(-2px);box-shadow:var(--sh-lg);}
+.model-card .m-icon{font-size:28px;margin-bottom:8px;}
+.model-card h4{font-size:15px;font-weight:700;margin-bottom:6px;}
+.model-card p{font-size:13px;color:var(--ink2);}
+.model-card .m-example{margin-top:8px;background:rgba(0,0,0,0.03);border-radius:8px;padding:8px 12px;font-size:12px;text-align:left;}
+.mc-1 h4{color:var(--indigo);}
+.mc-2 h4{color:var(--teal);}
+.mc-3 h4{color:var(--warm);}
+
+/* emotion table */
+.emo-table{width:100%;border-collapse:separate;border-spacing:0 6px;}
+.emo-table th{font-size:12px;font-weight:700;color:var(--ink3);text-align:left;padding:4px 12px;letter-spacing:0.06em;}
+.emo-table td{padding:10px 14px;font-size:14px;border-radius:8px;}
+.emo-table tr td:first-child{background:rgba(204,77,104,0.06);color:var(--coral);font-weight:600;}
+.emo-table tr td:last-child{background:rgba(69,88,168,0.06);color:var(--indigo);font-weight:500;}
+
+/* reason cards */
+.reason-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:540px){.reason-grid{grid-template-columns:1fr;}}
+.reason-item{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:var(--sh);}
+.reason-item .ri-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.06em;margin-bottom:6px;}
+.reason-item h4{font-size:14px;font-weight:700;margin-bottom:4px;}
+.reason-item p{font-size:13px;color:var(--ink2);}
+
+/* method cards */
+.method-grid{display:flex;flex-direction:column;gap:12px;}
+.method-card{display:grid;grid-template-columns:48px 1fr;gap:14px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:var(--sh);}
+.method-num{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;}
+.method-body h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+.method-body p{font-size:13px;color:var(--ink2);}
+.method-body .m-example{background:rgba(0,0,0,0.03);border-radius:8px;padding:10px 12px;font-size:13px;margin-top:8px;}
+
+/* levels / stages */
+.stage-track{display:flex;flex-direction:column;gap:0;position:relative;padding-left:28px;}
+.stage-track::before{content:'';position:absolute;left:13px;top:16px;bottom:16px;width:2px;background:linear-gradient(to bottom,var(--teal),var(--warm),var(--violet));}
+.stage-item{position:relative;padding:14px 0 14px 20px;}
+.stage-item::before{content:'';position:absolute;left:-20px;top:20px;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 2px;}
+.si-1::before{background:var(--teal);box-shadow:0 0 0 2px var(--teal);}
+.si-2::before{background:var(--warm);box-shadow:0 0 0 2px var(--warm);}
+.si-3::before{background:var(--violet);box-shadow:0 0 0 2px var(--violet);}
+.stage-item h4{font-size:14px;font-weight:700;margin-bottom:2px;}
+.stage-item p{font-size:13px;color:var(--ink2);}
+
+/* three abilities */
+.ability-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:600px){.ability-grid{grid-template-columns:1fr;}}
+.ability-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--sh);text-align:center;}
+.ability-card .a-step{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;margin-bottom:6px;}
+.ability-card .a-icon{font-size:28px;margin-bottom:8px;}
+.ability-card h4{font-size:15px;font-weight:700;margin-bottom:6px;}
+.ability-card p{font-size:13px;color:var(--ink2);}
+.ac-1 .a-step{color:var(--teal);}
+.ac-1 h4{color:var(--teal);}
+.ac-2 .a-step{color:var(--coral);}
+.ac-2 h4{color:var(--coral);}
+.ac-3 .a-step{color:var(--indigo);}
+.ac-3 h4{color:var(--indigo);}
+
+/* comparison upgrade */
+.compare-row{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:8px;margin-bottom:8px;}
+@media(max-width:500px){.compare-row{grid-template-columns:1fr;gap:4px;}}
+.cmp-from{background:#fef3e0;border-radius:10px;padding:10px 14px;font-size:13px;text-align:center;color:var(--warm);}
+.cmp-arrow{text-align:center;font-size:16px;color:var(--ink3);}
+@media(max-width:500px){.cmp-arrow{transform:rotate(90deg);}}
+.cmp-to{background:#e8f5e9;border-radius:10px;padding:10px 14px;font-size:13px;text-align:center;color:var(--green);font-weight:600;}
+
+/* ratio bar */
+.ratio-bar{display:flex;border-radius:10px;overflow:hidden;height:40px;margin:12px 0;box-shadow:var(--sh);}
+.ratio-cn{background:linear-gradient(90deg,var(--coral),#d45a78);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;}
+.ratio-en{background:linear-gradient(90deg,var(--indigo),#5468b8);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;}
+
+/* decision framework */
+.decision-list{display:flex;flex-direction:column;gap:10px;}
+.decision-item{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:14px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;box-shadow:var(--sh);}
+.d-num{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+.d-body h4{font-size:14px;font-weight:700;margin-bottom:2px;}
+.d-body p{font-size:13px;color:var(--ink2);}
+
+/* tip highlight */
+.tip-hl{background:linear-gradient(135deg,rgba(26,140,126,0.06),rgba(26,140,126,0.02));border:1px solid rgba(26,140,126,0.15);border-radius:12px;padding:18px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start;}
+.tip-hl .t-icon{font-size:24px;flex-shrink:0;}
+.tip-hl h4{font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;}
+.tip-hl p{font-size:13px;color:var(--ink2);}
+
+/* warning */
+.warn-box{background:#fff8f0;border:1px solid rgba(208,122,46,0.2);border-radius:12px;padding:16px;margin-top:16px;margin-bottom:16px;}
+.warn-box h4{font-size:14px;font-weight:700;color:var(--warm);margin-bottom:4px;}
+.warn-box p{font-size:13px;color:var(--ink2);}
+
+/* do-dont */
+.dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:540px){.dd-grid{grid-template-columns:1fr;}}
+.dd-col{border-radius:12px;padding:18px;}
+.dd-do{background:#f0faf5;border:1px solid rgba(58,158,114,0.15);}
+.dd-do h4{color:var(--green);font-size:14px;font-weight:700;margin-bottom:8px;}
+.dd-dont{background:#fef0f0;border:1px solid rgba(204,77,104,0.15);}
+.dd-dont h4{color:var(--coral);font-size:14px;font-weight:700;margin-bottom:8px;}
+.dd-item{font-size:13px;color:var(--ink2);margin-bottom:4px;display:flex;align-items:flex-start;gap:6px;}
+
+/* final quote */
+.final{margin-top:28px;text-align:center;padding:32px 24px;border-radius:18px;background:linear-gradient(135deg,#2a2520,#3e342d);color:#faf8f5;box-shadow:var(--sh-lg);}
+.final blockquote{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,var(--warm),var(--coral),var(--indigo));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;line-height:1.8;}
+.final .fq-sub{font-size:13px;opacity:0.7;}
+
+.fade{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.fade.vis{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>双语家庭语言发展全景图</h1>
+  <p class="sub">输入 · 环境 · 表达 · 情绪语言——一套完整的双语培养框架</p>
+</div>
+
+<div class="wrap">
+
+<div class="tab-nav">
+  <div class="tab-btn tb-1 active" onclick="sw(0)">🏠 语言模式选择</div>
+  <div class="tab-btn tb-2" onclick="sw(1)">📈 高水平双语三步</div>
+  <div class="tab-btn tb-3" onclick="sw(2)">🤔 为什么不说中文</div>
+  <div class="tab-btn tb-4" onclick="sw(3)">🛠️ 日常实操方法</div>
+  <div class="tab-btn tb-5" onclick="sw(4)">⚖️ 70/30 平衡策略</div>
+</div>
+
+<!-- ===== TAB 1: 语言模式 ===== -->
+<div class="tab-panel active" id="tp0">
+
+  <div class="principle fade">
+    最重要的不是哪种模式，而是：<em>语言来源要稳定和可预测</em>。<br>没有绝对最好的模式，只有最容易<em>长期坚持</em>的模式。
+  </div>
+
+  <div class="card fade">
+    <h3>🏠 三种经典双语模式</h3>
+    <div class="model-grid">
+      <div class="model-card mc-1">
+        <div class="m-icon">👨‍👩‍👧</div>
+        <h4>OPOL 一人一语</h4>
+        <p>爸爸中文，妈妈英文（或反过来）</p>
+        <div class="m-example">✅ 大脑自动形成语言人格分区<br>⚠️ 需要非常稳定地执行</div>
+      </div>
+      <div class="model-card mc-2">
+        <div class="m-icon">🏡</div>
+        <h4>家庭语言 vs 社会语言</h4>
+        <p>家里中文，学校/外面英文</p>
+        <div class="m-example">✅ 中文输入稳定，英文自然学好<br>🌟 华人家庭最成功的模式</div>
+      </div>
+      <div class="model-card mc-3">
+        <div class="m-icon">📅</div>
+        <h4>时间 / 场景分区</h4>
+        <p>阅读英文、平时中文，或周末中文</p>
+        <div class="m-example">✅ 比较灵活<br>⚠️ 规则不清晰时容易全用英文</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card fade">
+    <h3>🧭 怎么选？问自己三个问题</h3>
+    <div class="decision-list">
+      <div class="decision-item">
+        <div class="d-num" style="background:var(--indigo);">1</div>
+        <div class="d-body">
+          <h4>父母哪种语言更自然？</h4>
+          <p>母语更容易讲故事、表达情绪、深度对话。如果中文更自然 → 家庭语言=中文更容易坚持。</p>
+        </div>
+      </div>
+      <div class="decision-item">
+        <div class="d-num" style="background:var(--teal);">2</div>
+        <div class="d-body">
+          <h4>家里有没有中文环境？</h4>
+          <p>爷爷奶奶、华人朋友、中文活动？有资源 → 家庭中文更容易维持。</p>
+        </div>
+      </div>
+      <div class="decision-item">
+        <div class="d-num" style="background:var(--warm);">3</div>
+        <div class="d-body">
+          <h4>能否长期稳定执行？</h4>
+          <p>一忙一急就混了 → OPOL 效果会变弱。选你能坚持10年的模式。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-hl fade">
+    <div class="t-icon">💡</div>
+    <div>
+      <h4>针对华人移民家庭的建议</h4>
+      <p>在英语社会里，弱势语言必须有"家庭保护区"。父母都是中文母语、孩子在美国上学 → 最自然的路径通常是<strong>家里中文 + 社会英文</strong>。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 2: 高水平双语 ===== -->
+<div class="tab-panel" id="tp1">
+
+  <div class="principle fade">
+    真正的高水平双语不是"会两种语言"，而是<em>能用两种语言深度表达</em>。<br>关键转折通常出现在 <em>7–10 岁</em>。
+  </div>
+
+  <div class="card fade">
+    <h3>🎯 三种关键能力出现 = 高水平双语</h3>
+    <div class="ability-grid">
+      <div class="ability-card ac-1">
+        <div class="a-step">STEP 1</div>
+        <div class="a-icon">📖</div>
+        <h4>叙事能力</h4>
+        <p>能讲完整经过、描述人物、解释原因、说明结果</p>
+      </div>
+      <div class="ability-card ac-2">
+        <div class="a-step">STEP 2</div>
+        <div class="a-icon">💭</div>
+        <h4>情绪词汇丰富</h4>
+        <p>能说 frustrated、nervous、disappointed，进入心理表达层面</p>
+      </div>
+      <div class="ability-card ac-3">
+        <div class="a-step">STEP 3</div>
+        <div class="a-icon">🧠</div>
+        <h4>表达观点</h4>
+        <p>能用"我觉得…因为…但是…"进行逻辑结构表达</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card fade">
+    <h3>📈 表达水平的升级</h3>
+    <div class="compare-row">
+      <div class="cmp-from">"今天很好玩。"</div>
+      <div class="cmp-arrow">→</div>
+      <div class="cmp-to">"今天学校有 science experiment，我们做了火山爆发，因为 baking soda 和 vinegar 会产生气体。"</div>
+    </div>
+    <div class="compare-row">
+      <div class="cmp-from">"我不喜欢。"</div>
+      <div class="cmp-arrow">→</div>
+      <div class="cmp-to">"我觉得这个游戏不公平，因为他先开始。"</div>
+    </div>
+    <div class="compare-row">
+      <div class="cmp-from">"我生气了。"</div>
+      <div class="cmp-arrow">→</div>
+      <div class="cmp-to">"我其实有点 frustrated，因为我试了很多次都没成功。"</div>
+    </div>
+  </div>
+
+  <div class="card fade">
+    <h3>📅 双语成长的典型路径</h3>
+    <div class="stage-track">
+      <div class="stage-item si-1">
+        <h4 style="color:var(--teal);">3–6 岁：听中文多，说英文多</h4>
+        <p>正常阶段，不用焦虑。保持输入最重要。</p>
+      </div>
+      <div class="stage-item si-2">
+        <h4 style="color:var(--warm);">6–10 岁：开始用中文表达复杂想法</h4>
+        <p>阅读增多、思考变复杂、表达更完整。能力飞跃期。</p>
+      </div>
+      <div class="stage-item si-3">
+        <h4 style="color:var(--violet);">青春期：中文可能突然进步很快</h4>
+        <p>前提是幼年基础在。身份认同也会推动语言回归。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box fade">
+    <h4>⚠️ 最容易忽略的一点</h4>
+    <p>语言能力不仅来自语言本身，还来自<strong>关系</strong>。如果中文只和批评/纠正/压力绑定，孩子会减少使用；如果和故事/玩笑/情绪交流绑定，孩子会更愿意用。</p>
+  </div>
+</div>
+
+<!-- ===== TAB 3: 为什么不说中文 ===== -->
+<div class="tab-panel" id="tp2">
+
+  <div class="principle fade">
+    大多数时候不是孩子不愿意学中文，而是英文<em>"更省力"</em>。<br>理解原因后，很多家庭都能明显改善。
+  </div>
+
+  <div class="card fade">
+    <h3>🔍 四个最常见的原因</h3>
+    <div class="reason-grid">
+      <div class="reason-item">
+        <div class="ri-num" style="color:var(--indigo);">原因 1</div>
+        <h4 style="color:var(--indigo);">英文"更省力"</h4>
+        <p>学校、同学、动画、游戏全是英文。大脑第一时间出来的就是英文。中文 = 理解容易，表达费力。</p>
+      </div>
+      <div class="reason-item">
+        <div class="ri-num" style="color:var(--teal);">原因 2</div>
+        <h4 style="color:var(--teal);">父母听得懂英文</h4>
+        <p>孩子发现"说英文爸妈也理解"→ 大脑结论：没必要切换。弱势语言缺少推力。</p>
+      </div>
+      <div class="reason-item">
+        <div class="ri-num" style="color:var(--warm);">原因 3</div>
+        <h4 style="color:var(--warm);">输入多但输出少</h4>
+        <p>父母一直说中文、孩子一直听，但很少需要用中文解释/讲故事/表达复杂想法 → 被动双语。</p>
+      </div>
+      <div class="reason-item">
+        <div class="ri-num" style="color:var(--coral);">原因 4</div>
+        <h4 style="color:var(--coral);">担心说错</h4>
+        <p>经常被纠正发音/语法 → 觉得"说英文更安全" → 慢慢只用英文。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card fade">
+    <h3>🛠️ 四个应对方法</h3>
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="method-num" style="background:var(--teal);">1</div>
+        <div class="method-body">
+          <h4 style="color:var(--teal);">父母坚持说中文</h4>
+          <p>不因为孩子用英文回答就切换语言。</p>
+          <div class="m-example">孩子："I want water." → 你："好，你想喝水。"<br>孩子慢慢意识到：中文是家庭的沟通方式。</div>
+        </div>
+      </div>
+      <div class="method-card">
+        <div class="method-num" style="background:var(--warm);">2</div>
+        <div class="method-body">
+          <h4 style="color:var(--warm);">制造必须用中文的情境</h4>
+          <p>和国内家人视频、中文故事时间、中文游戏、中文朋友。沟通对象只说中文→孩子自然切换。</p>
+        </div>
+      </div>
+      <div class="method-card">
+        <div class="method-num" style="background:var(--indigo);">3</div>
+        <div class="method-body">
+          <h4 style="color:var(--indigo);">鼓励长句表达</h4>
+          <p>不问"好玩吗？"而是问"今天最有意思的事情是什么？"<br>孩子用英文回答→你用中文复述并继续问。</p>
+        </div>
+      </div>
+      <div class="method-card">
+        <div class="method-num" style="background:var(--coral);">4</div>
+        <div class="method-body">
+          <h4 style="color:var(--coral);">降低纠错频率</h4>
+          <p>保持表达流畅更重要。</p>
+          <div class="m-example">孩子："我今天 school 有 show and tell。"<br>你："哦，你们学校今天有 show and tell，是讲什么？"<br>→ 自然重述，不直接纠正。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 4: 日常实操 ===== -->
+<div class="tab-panel" id="tp3">
+
+  <div class="principle fade">
+    双语成长的关键不是"词汇量"，而是<em>表达能力</em>。<br>亲子阅读是双语能力最强的预测因素之一。
+  </div>
+
+  <div class="card fade">
+    <h3>📚 每天最有价值：阅读 + 对话</h3>
+    <div class="dd-grid">
+      <div class="dd-col dd-do">
+        <h4>✅ 开放式问题（训练语言组织）</h4>
+        <div class="dd-item"><span>•</span> "你今天最开心的事情是什么？"</div>
+        <div class="dd-item"><span>•</span> "为什么你觉得这样？"</div>
+        <div class="dd-item"><span>•</span> "如果再来一次你会怎么做？"</div>
+        <div class="dd-item"><span>•</span> "你觉得这个角色为什么这样做？"</div>
+      </div>
+      <div class="dd-col dd-dont">
+        <h4>🚫 封闭式问题（价值有限）</h4>
+        <div class="dd-item"><span>•</span> "好不好玩？"</div>
+        <div class="dd-item"><span>•</span> "喜不喜欢？"</div>
+        <div class="dd-item"><span>•</span> "吃了没有？"</div>
+        <div class="dd-item"><span>•</span> "听话了没？"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card fade">
+    <h3>🎮 "今天发生了三件事"（睡前游戏）</h3>
+    <div class="ability-grid">
+      <div class="ability-card" style="border:1px solid rgba(26,140,126,0.15);">
+        <div class="a-icon">😊</div>
+        <h4 style="color:var(--teal);">最开心的事</h4>
+        <p>训练积极回忆和表达</p>
+      </div>
+      <div class="ability-card" style="border:1px solid rgba(208,122,46,0.15);">
+        <div class="a-icon">😤</div>
+        <h4 style="color:var(--warm);">最难的事</h4>
+        <p>训练情绪表达和问题描述</p>
+      </div>
+      <div class="ability-card" style="border:1px solid rgba(123,92,173,0.15);">
+        <div class="a-icon">🤯</div>
+        <h4 style="color:var(--violet);">最奇怪的事</h4>
+        <p>训练创意表达和叙事结构</p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--ink2);margin-top:10px;text-align:center;">引导结构：开始 → 发生什么 → 结果。这叫 narrative skills，影响写作、思考、社交。</p>
+  </div>
+
+  <div class="card fade">
+    <h3>💭 刻意培养双语情绪词汇</h3>
+    <table class="emo-table">
+      <tr><th>中文</th><th>English</th></tr>
+      <tr><td>生气</td><td>angry</td></tr>
+      <tr><td>失望</td><td>disappointed</td></tr>
+      <tr><td>紧张</td><td>nervous</td></tr>
+      <tr><td>羡慕</td><td>jealous</td></tr>
+      <tr><td>自豪</td><td>proud</td></tr>
+      <tr><td>挫败</td><td>frustrated</td></tr>
+    </table>
+    <div class="tip-hl" style="margin-top:14px;margin-bottom:0;">
+      <div class="t-icon">🗣️</div>
+      <div>
+        <h4>日常中自然嵌入</h4>
+        <p>"你现在有点 frustrated，对吗？" · "你是不是有点失望，disappointed？"<br>孩子慢慢建立双语情绪地图。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-hl fade">
+    <div class="t-icon">✨</div>
+    <div>
+      <h4>纠错的更好方式：自然重述</h4>
+      <p>孩子说"我很 angry" → 你回应"哦，你很生气，因为那个玩具坏了。"<br>既纠正，又不打断表达。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 5: 70/30 平衡 ===== -->
+<div class="tab-panel" id="tp4">
+
+  <div class="principle fade">
+    "家里中文"不是"永远不能讲英文"。<br>中文是家庭的<em>默认语言</em>，不是唯一语言。
+  </div>
+
+  <div class="card fade">
+    <h3>⚖️ 建议比例：70% 中文 / 30% 英文</h3>
+    <div class="ratio-bar">
+      <div class="ratio-cn" style="width:70%;">中文 70%</div>
+      <div class="ratio-en" style="width:30%;">英文 30%</div>
+    </div>
+    <p style="font-size:13px;color:var(--ink2);text-align:center;">不是严格计算，是一个感觉。因为英文输入（学校/同学/动画/游戏）本来就极其丰富。</p>
+  </div>
+
+  <div class="card fade">
+    <h3>📋 场景分配</h3>
+    <div class="dd-grid">
+      <div class="dd-col" style="background:rgba(204,77,104,0.04);border:1px solid rgba(204,77,104,0.12);border-radius:12px;">
+        <h4 style="color:var(--coral);">🇨🇳 中文为主的场景</h4>
+        <div class="dd-item"><span>•</span> 日常生活（吃饭、聊天）</div>
+        <div class="dd-item"><span>•</span> 讲今天发生的事</div>
+        <div class="dd-item"><span>•</span> 情绪表达和讨论问题</div>
+        <div class="dd-item"><span>•</span> 讲故事</div>
+        <p style="font-size:12px;color:var(--coral);margin-top:8px;">→ 这些是深度语言输入，用中文最有价值</p>
+      </div>
+      <div class="dd-col" style="background:rgba(69,88,168,0.04);border:1px solid rgba(69,88,168,0.12);border-radius:12px;">
+        <h4 style="color:var(--indigo);">🇺🇸 英文自然出现的场景</h4>
+        <div class="dd-item"><span>•</span> 英文故事时间</div>
+        <div class="dd-item"><span>•</span> 英文游戏</div>
+        <div class="dd-item"><span>•</span> 科学话题</div>
+        <div class="dd-item"><span>•</span> 讨论书或电影</div>
+        <p style="font-size:12px;color:var(--indigo);margin-top:8px;">→ 让孩子看到两种语言都自然存在</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-hl fade">
+    <div class="t-icon">🎯</div>
+    <div>
+      <h4>一个好用的小技巧</h4>
+      <p>孩子说 "I'm frustrated." → 你用中文回应："你有点挫败，是吗？"<br>理解英文，用中文回应 → 孩子慢慢建立双语情绪表达能力。</p>
+    </div>
+  </div>
+
+  <div class="dd-grid fade">
+    <div class="dd-col dd-do">
+      <h4>✅ 让中文承载这些</h4>
+      <div class="dd-item"><span>•</span> 玩笑和幽默</div>
+      <div class="dd-item"><span>•</span> 故事和亲密</div>
+      <div class="dd-item"><span>•</span> 情绪表达</div>
+      <div class="dd-item"><span>•</span> 温暖的互动</div>
+    </div>
+    <div class="dd-col dd-dont">
+      <h4>🚫 避免中文只用来</h4>
+      <div class="dd-item"><span>•</span> 训话</div>
+      <div class="dd-item"><span>•</span> 纠错</div>
+      <div class="dd-item"><span>•</span> 要求和命令</div>
+      <div class="dd-item"><span>•</span> 学习压力</div>
+    </div>
+  </div>
+
+  <div class="warn-box fade">
+    <h4>📌 语言必须和情感连接</h4>
+    <p>如果中文只和负面体验绑定，孩子很容易对中文产生抗拒。两种语言都要和生活、关系、情绪连接在一起。</p>
+  </div>
+
+  <div class="final fade">
+    <blockquote>目标不是完全平衡，<br>而是两种语言都能表达复杂想法和情绪。</blockquote>
+    <div class="fq-sub">让中文持续存在于生活和情感里——这就是最成功的双语成长。</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function sw(i){
+  document.querySelectorAll('.tab-btn').forEach((b,idx)=>b.classList.toggle('active',idx===i));
+  document.querySelectorAll('.tab-panel').forEach((p,idx)=>p.classList.toggle('active',idx===i));
+  setTimeout(()=>{
+    document.querySelectorAll('.tab-panel.active .fade:not(.vis)').forEach(el=>{
+      if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('vis');
+    });
+  },50);
+}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.08});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
