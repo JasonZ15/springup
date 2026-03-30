@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人vs行为：心理学与信仰的对齐</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee;--bg2:#fffdf9;--ink:#2b2420;--ink2:#6a5e54;--ink3:#9e9184;
+  --border:rgba(43,36,32,0.08);
+  --gold:#b8922a;--gold-l:rgba(184,146,42,0.08);
+  --wine:#8c3a50;--wine-l:rgba(140,58,80,0.07);
+  --sage:#3e7c6a;--sage-l:rgba(62,124,106,0.07);
+  --slate:#4a5e7a;--slate-l:rgba(74,94,122,0.07);
+  --r:14px;
+  --sh:0 2px 16px rgba(43,36,32,0.06);
+  --sh-lg:0 6px 30px rgba(43,36,32,0.11);
+  --serif:'Cormorant Garamond','Noto Serif SC',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;overflow-x:hidden;}
+
+/* hero */
+.hero{text-align:center;padding:56px 24px 20px;position:relative;}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(184,146,42,0.06),transparent 65%);pointer-events:none;}
+.hero .overline{font-family:var(--serif);font-size:14px;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;font-weight:600;margin-bottom:6px;}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:clamp(22px,4.2vw,36px);font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.4;}
+.hero .sub{font-size:14px;color:var(--ink2);max-width:460px;margin:0 auto;font-weight:300;}
+
+.wrap{max-width:840px;margin:0 auto;padding:0 24px 80px;}
+
+/* shared */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);padding:26px;margin-bottom:18px;}
+.card h3{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin:36px 0 16px;}
+.sec-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.sec-head h2{font-family:'Noto Serif SC',serif;font-size:19px;font-weight:700;}
+
+/* tension opener */
+.tension{
+  display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:0;
+  margin-bottom:18px;
+}
+@media(max-width:580px){.tension{grid-template-columns:1fr;gap:12px;}}
+.tension-side{border-radius:var(--r);padding:22px;text-align:center;}
+.tension-side h4{font-size:15px;font-weight:700;margin-bottom:6px;}
+.tension-side p{font-size:13px;}
+.t-psych{background:var(--sage-l);border:1px solid rgba(62,124,106,0.15);}
+.t-psych h4{color:var(--sage);}
+.t-psych p{color:var(--sage);}
+.t-theo{background:var(--wine-l);border:1px solid rgba(140,58,80,0.12);}
+.t-theo h4{color:var(--wine);}
+.t-theo p{color:var(--wine);}
+.tension-vs{
+  text-align:center;font-family:var(--serif);font-size:22px;
+  font-weight:700;color:var(--ink3);
+}
+@media(max-width:580px){.tension-vs{font-size:16px;}}
+
+/* two lines */
+.two-lines{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+@media(max-width:560px){.two-lines{grid-template-columns:1fr;}}
+.line-card{border-radius:var(--r);padding:22px;position:relative;overflow:hidden;}
+.line-card::before{content:'✝️';position:absolute;top:12px;right:14px;font-size:20px;opacity:0.15;}
+.line-card .l-label{font-family:var(--serif);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;}
+.line-card h4{font-size:16px;font-weight:700;margin-bottom:8px;}
+.line-card p{font-size:13px;}
+.line-card .l-map{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:500;border-left:3px solid;}
+.lc-sin{background:var(--wine-l);border:1px solid rgba(140,58,80,0.12);}
+.lc-sin .l-label{color:var(--wine);}
+.lc-sin h4{color:var(--wine);}
+.lc-sin p{color:var(--ink2);}
+.lc-sin .l-map{border-color:var(--wine);background:rgba(140,58,80,0.04);color:var(--wine);}
+.lc-image{background:var(--gold-l);border:1px solid rgba(184,146,42,0.15);}
+.lc-image .l-label{color:var(--gold);}
+.lc-image h4{color:var(--gold);}
+.lc-image p{color:var(--ink2);}
+.lc-image .l-map{border-color:var(--gold);background:rgba(184,146,42,0.04);color:var(--gold);}
+
+/* alignment diagram */
+.align-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  box-shadow:var(--sh);padding:28px;margin-bottom:18px;
+}
+.align-row{
+  display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:0;
+  margin-bottom:12px;
+}
+@media(max-width:520px){.align-row{grid-template-columns:1fr;gap:6px;}}
+.align-cell{border-radius:10px;padding:14px 16px;text-align:center;font-size:14px;font-weight:600;}
+.align-eq{text-align:center;font-size:18px;color:var(--ink3);font-family:var(--serif);}
+@media(max-width:520px){.align-eq{font-size:14px;}}
+.ac-psych{background:var(--sage-l);color:var(--sage);border:1px solid rgba(62,124,106,0.12);}
+.ac-theo{background:var(--gold-l);color:var(--gold);border:1px solid rgba(184,146,42,0.12);}
+.align-header{
+  display:grid;grid-template-columns:1fr 40px 1fr;gap:0;
+  margin-bottom:8px;
+}
+.align-header span{text-align:center;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);}
+
+/* conflict source */
+.conflict-box{
+  background:var(--wine-l);border:1px solid rgba(140,58,80,0.12);
+  border-radius:var(--r);padding:22px;margin-bottom:18px;
+}
+.conflict-box h4{font-size:15px;font-weight:700;color:var(--wine);margin-bottom:8px;}
+.conflict-box p{font-size:13px;color:var(--ink2);}
+.conflict-examples{
+  margin-top:12px;display:flex;flex-direction:column;gap:6px;
+}
+.conflict-ex{
+  background:rgba(140,58,80,0.05);border-radius:8px;padding:10px 14px;
+  font-size:13px;color:var(--wine);display:flex;align-items:center;gap:8px;
+}
+
+/* spectrum */
+.spectrum-bar{
+  margin:18px 0;display:flex;flex-direction:column;gap:0;
+}
+.spec-row{display:grid;grid-template-columns:1fr 60px 1fr;align-items:stretch;gap:0;}
+@media(max-width:520px){.spec-row{grid-template-columns:1fr;gap:8px;}}
+.spec-end{border-radius:12px;padding:18px;text-align:center;}
+.spec-end h4{font-size:14px;font-weight:700;margin-bottom:4px;}
+.spec-end p{font-size:12px;}
+.spec-danger{background:#fef0ef;border:1px solid rgba(140,58,80,0.12);}
+.spec-danger h4{color:var(--wine);}
+.spec-danger p{color:var(--wine);}
+.spec-naive{background:#fff8f0;border:1px solid rgba(184,146,42,0.15);}
+.spec-naive h4{color:var(--gold);}
+.spec-naive p{color:var(--gold);}
+.spec-mid-col{display:flex;align-items:center;justify-content:center;}
+.spec-mid-col span{font-size:20px;color:var(--ink3);}
+.spec-center{
+  margin-top:12px;border-radius:14px;padding:20px 24px;text-align:center;
+  background:linear-gradient(135deg,rgba(62,124,106,0.08),rgba(184,146,42,0.08));
+  border:1.5px solid rgba(62,124,106,0.2);
+}
+.spec-center h4{font-size:16px;font-weight:700;color:var(--sage);margin-bottom:6px;}
+.spec-center p{font-size:14px;color:var(--ink2);}
+
+/* unified model */
+.unified{
+  background:linear-gradient(135deg,#2b2420,#3c332c);color:#faf7f2;
+  border-radius:18px;padding:36px 28px;text-align:center;
+  margin-bottom:18px;box-shadow:var(--sh-lg);position:relative;overflow:hidden;
+}
+.unified::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:radial-gradient(circle,rgba(184,146,42,0.1),transparent 70%);}
+.unified::after{content:'';position:absolute;bottom:-50px;left:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(62,124,106,0.08),transparent 70%);}
+.unified h3{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;color:var(--gold);margin-bottom:16px;}
+.unified blockquote{
+  font-family:var(--serif);font-size:20px;font-weight:600;font-style:italic;
+  line-height:1.7;margin-bottom:12px;color:#faf7f2;
+}
+.unified .u-sub{font-size:14px;opacity:0.7;}
+
+/* calibration quote */
+.calibration{
+  background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  padding:32px 28px;text-align:center;box-shadow:var(--sh);margin-bottom:18px;
+}
+.calibration blockquote{
+  font-family:'Noto Serif SC',serif;font-size:19px;font-weight:700;
+  line-height:1.8;
+  background:linear-gradient(135deg,var(--sage),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;
+}
+.calibration .c-sub{font-size:13px;color:var(--ink3);}
+
+/* application */
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:540px){.app-grid{grid-template-columns:1fr;}}
+.app-col{border-radius:12px;padding:18px;}
+.app-do{background:var(--sage-l);border:1px solid rgba(62,124,106,0.12);}
+.app-do h4{color:var(--sage);font-size:14px;font-weight:700;margin-bottom:8px;}
+.app-dont{background:var(--wine-l);border:1px solid rgba(140,58,80,0.1);}
+.app-dont h4{color:var(--wine);font-size:14px;font-weight:700;margin-bottom:8px;}
+.app-item{font-size:13px;color:var(--ink2);margin-bottom:5px;display:flex;align-items:flex-start;gap:6px;}
+
+/* fade */
+.fade{opacity:0;transform:translateY(16px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.fade.vis{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="overline">深入探讨</div>
+  <h1>"人 vs 行为"：心理学与信仰的对齐</h1>
+  <p class="sub">当发展心理学遇上基督教人性观——它们矛盾吗？</p>
+</div>
+
+<div class="wrap">
+
+  <!-- Origin context -->
+  <div class="card fade" style="border-left:3px solid var(--gold);background:linear-gradient(135deg,rgba(184,146,42,0.04),rgba(184,146,42,0.01));">
+    <h3 style="color:var(--gold);">📌 一个贯穿所有讨论的原则，遇到了一个真实的挑战</h3>
+    <p style="font-size:14px;color:var(--ink2);margin-bottom:10px;">在前面的所有内容里，有一个原则反复出现：</p>
+    <p style="font-size:16px;font-weight:700;text-align:center;padding:12px 0;color:var(--sage);">区分"人"和"行为"——做错事 ≠ 你不好</p>
+    <p style="font-size:14px;color:var(--ink2);margin-bottom:8px;">这个原则贯穿了我们讨论过的每一个阶段：</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <span style="background:var(--sage-l);border:1px solid rgba(62,124,106,0.12);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:500;color:var(--sage);">3–6岁心理发育</span>
+      <span style="background:var(--wine-l);border:1px solid rgba(140,58,80,0.1);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:500;color:var(--wine);">情绪表达与边界</span>
+      <span style="background:var(--gold-l);border:1px solid rgba(184,146,42,0.12);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:500;color:var(--gold);">代际止损路线</span>
+      <span style="background:var(--slate-l);border:1px solid rgba(74,94,122,0.1);border-radius:8px;padding:6px 14px;font-size:13px;font-weight:500;color:var(--slate);">家庭系统设计</span>
+    </div>
+    <p style="font-size:14px;color:var(--ink2);">但如果家庭有基督教信仰背景，就会遇到一个真实的张力：圣经说"人有罪性"，这和"人本身是好的"矛盾吗？如果矛盾，那前面这些原则还能用吗？这张图就是来理清这个问题的。</p>
+  </div>
+
+  <!-- Surface tension -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--slate-l);">🤔</div>
+    <h2>表面上看，似乎有冲突</h2>
+  </div>
+
+  <div class="tension fade">
+    <div class="tension-side t-psych">
+      <h4>心理学说</h4>
+      <p>人本身是有价值的<br>问题在行为层面</p>
+    </div>
+    <div class="tension-vs">vs</div>
+    <div class="tension-side t-theo">
+      <h4>基督教说</h4>
+      <p>人有罪性<br>sinful nature</p>
+    </div>
+  </div>
+
+  <div class="conflict-box fade">
+    <h4>🚧 冲突来自"简化版宗教表达"</h4>
+    <p>如果把"罪性"粗糙地理解为"人本质是坏的"，确实和心理学冲突。<br>现实中很多人听到的是这些表达：</p>
+    <div class="conflict-examples">
+      <div class="conflict-ex"><span>✕</span> "你就是有罪的"</div>
+      <div class="conflict-ex"><span>✕</span> "你本来就不好"</div>
+      <div class="conflict-ex"><span>✕</span> "你不配"</div>
+    </div>
+    <p style="margin-top:10px;">这些表达把"罪（行为/状态）"直接等同为"你这个人"——恰恰是 <strong>行为 = 人</strong> 的错误。</p>
+  </div>
+
+  <!-- Two theological lines -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--gold-l);">✝️</div>
+    <h2>更成熟的神学里，其实有两条线</h2>
+  </div>
+
+  <div class="two-lines fade">
+    <div class="line-card lc-sin">
+      <div class="l-label">第一条线</div>
+      <h4>人有罪性 Sinful Nature</h4>
+      <p>人会偏离善、会自我中心、会做错选择。</p>
+      <div class="l-map">👉 更接近："行为和倾向是会出问题的"</div>
+    </div>
+    <div class="line-card lc-image">
+      <div class="l-label">第二条线</div>
+      <h4>人有价值 Imago Dei</h4>
+      <p>人是按神的形象被造的，有尊严、有价值。</p>
+      <div class="l-map">👉 对应："人本身是有尊严和价值的"</div>
+    </div>
+  </div>
+
+  <div class="card fade" style="text-align:center;padding:20px;">
+    <p style="font-size:15px;font-weight:600;">两条线合在一起：</p>
+    <p style="font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;color:var(--sage);margin-top:6px;">人是有价值的存在，但会做出有问题的行为。</p>
+    <p style="font-size:14px;color:var(--ink2);margin-top:8px;">这其实就是心理学里"人 vs 行为"的区分。</p>
+  </div>
+
+  <!-- Alignment -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--sage-l);">🔗</div>
+    <h2>对齐：两套语言说的是同一件事</h2>
+  </div>
+
+  <div class="align-card fade">
+    <div class="align-header">
+      <span>心理学语言</span>
+      <span></span>
+      <span>神学语言</span>
+    </div>
+    <div class="align-row">
+      <div class="align-cell ac-psych">人是稳定有价值的</div>
+      <div class="align-eq">≈</div>
+      <div class="align-cell ac-theo">人按神形象被造（价值）</div>
+    </div>
+    <div class="align-row">
+      <div class="align-cell ac-psych">行为可以偏差和修正</div>
+      <div class="align-eq">≈</div>
+      <div class="align-cell ac-theo">但会犯罪（行为/倾向偏离）</div>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--ink3);margin-top:8px;">两者并不矛盾——心理学保护人的内在结构，神学解释人为什么会偏离善。</p>
+  </div>
+
+  <!-- Unified deeper model -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--gold-l);">💎</div>
+    <h2>更深一层的统一</h2>
+  </div>
+
+  <div class="unified fade">
+    <h3>两者结合，得到一个有力量的模型</h3>
+    <blockquote>"正因为人有价值，<br>所以行为的偏差才值得被认真对待和修复。"</blockquote>
+    <div class="u-sub">
+      不是"因为你不好→所以你做错"<br>
+      而是"你本来有价值→所以这些偏差不是你全部"
+    </div>
+  </div>
+
+  <!-- Spectrum of human views -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--wine-l);">⚖️</div>
+    <h2>构建不会伤害下一代的"人性观"</h2>
+  </div>
+
+  <div class="card fade" style="padding:28px;">
+    <div class="spectrum-bar">
+      <div class="spec-row">
+        <div class="spec-end spec-danger">
+          <h4>❌ "人本质有问题"</h4>
+          <p>容易走向：控制、羞耻、压制</p>
+        </div>
+        <div class="spec-mid-col"><span>⟷</span></div>
+        <div class="spec-end spec-naive">
+          <h4>❌ "人完全没问题"</h4>
+          <p>容易走向：无边界、无责任</p>
+        </div>
+      </div>
+      <div class="spec-center">
+        <h4>✅ 平衡版本</h4>
+        <p>人是有价值的，但也会偏离；<br>行为需要被调整，但人不需要被否定。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--sage-l);">🏠</div>
+    <h2>在养育中的应用</h2>
+  </div>
+
+  <div class="app-grid fade">
+    <div class="app-col app-do">
+      <h4>✅ 平衡的表达</h4>
+      <div class="app-item"><span>•</span> "你做错了事，但你不是坏孩子"</div>
+      <div class="app-item"><span>•</span> "这个行为需要调整"</div>
+      <div class="app-item"><span>•</span> "你很有价值，所以我们要认真对待这件事"</div>
+      <div class="app-item"><span>•</span> "做错了可以修复"</div>
+    </div>
+    <div class="app-col app-dont">
+      <h4>🚫 简化版宗教伤害</h4>
+      <div class="app-item"><span>•</span> "你就是有罪的"</div>
+      <div class="app-item"><span>•</span> "你本来就不好"</div>
+      <div class="app-item"><span>•</span> 用"罪性"进行羞耻教育</div>
+      <div class="app-item"><span>•</span> 用错误定义一个人</div>
+    </div>
+  </div>
+
+  <!-- Calibration -->
+  <div class="calibration fade" style="margin-top:18px;">
+    <blockquote>我不否认人会做错，<br>但我不会用错误定义一个人。</blockquote>
+    <p class="c-sub">一句可以长期用来校准的话——在心理学 × 文化 × 信仰的交叉点上。</p>
+  </div>
+
+</div>
+
+<script>
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.1});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
