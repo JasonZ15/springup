@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>持续烦躁型：父母应对策略指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ef;--bg2:#fffdf8;--ink:#2a2420;--ink2:#6a5e54;--ink3:#9e9184;
+  --border:rgba(42,37,32,0.07);
+  --red:#c0453a;--red-l:rgba(192,69,58,0.07);
+  --amber:#c48a2a;--amber-l:rgba(196,138,42,0.07);
+  --teal:#23877a;--teal-l:rgba(35,135,122,0.07);
+  --blue:#3a6fb5;--blue-l:rgba(58,111,181,0.07);
+  --violet:#7b5ea7;--violet-l:rgba(123,94,167,0.07);
+  --green:#3a9e72;--green-l:rgba(58,158,114,0.07);
+  --r:14px;
+  --sh:0 2px 14px rgba(42,37,32,0.06);
+  --sh-lg:0 6px 28px rgba(42,37,32,0.11);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;overflow-x:hidden;}
+
+.hero{text-align:center;padding:48px 24px 16px;position:relative;}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(196,138,42,0.06),transparent 60%);pointer-events:none;}
+.hero .overline{font-size:13px;color:var(--amber);letter-spacing:0.1em;font-weight:600;margin-bottom:6px;}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:clamp(22px,4.2vw,36px);font-weight:700;background:linear-gradient(135deg,var(--amber),var(--red),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.hero .sub{font-size:14px;color:var(--ink2);max-width:520px;margin:0 auto;font-weight:300;}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 80px;}
+
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);padding:24px;margin-bottom:18px;}
+.card h3{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin:36px 0 16px;}
+.sec-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.sec-head h2{font-family:'Noto Serif SC',serif;font-size:19px;font-weight:700;}
+
+.core-q{
+  background:linear-gradient(135deg,#2a2420,#3c332c);color:#faf7f2;
+  border-radius:16px;padding:28px;text-align:center;
+  margin-bottom:18px;box-shadow:var(--sh-lg);
+}
+.core-q .q-label{font-size:13px;opacity:0.6;margin-bottom:8px;}
+.core-q .q-main{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;line-height:1.6;}
+.core-q em{color:var(--amber);font-style:normal;}
+
+.context-card{border-left:3px solid var(--amber);background:linear-gradient(135deg,rgba(196,138,42,0.04),rgba(196,138,42,0.01));}
+.context-card h3{color:var(--amber);}
+
+.mistake-box{background:var(--amber-l);border:1px solid rgba(196,138,42,0.15);border-radius:var(--r);padding:20px;margin-bottom:18px;}
+.mistake-box h4{font-size:14px;font-weight:700;color:var(--amber);margin-bottom:6px;}
+.mistake-box p{font-size:13px;color:var(--ink2);}
+
+.signal-box{border-radius:var(--r);padding:20px;margin-bottom:18px;display:flex;gap:14px;align-items:flex-start;}
+.signal-box .s-icon{font-size:24px;flex-shrink:0;}
+.signal-box h4{font-size:14px;font-weight:700;margin-bottom:4px;}
+.signal-box p{font-size:13px;color:var(--ink2);}
+
+/* Traffic light system */
+.traffic{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;}
+@media(max-width:640px){.traffic{grid-template-columns:1fr;}}
+.tl-card{border-radius:var(--r);padding:22px;text-align:center;box-shadow:var(--sh);transition:transform 0.2s,box-shadow 0.2s;position:relative;overflow:hidden;}
+.tl-card:hover{transform:translateY(-2px);box-shadow:var(--sh-lg);}
+.tl-card .tl-dot{width:48px;height:48px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;box-shadow:0 0 20px rgba(0,0,0,0.1);}
+.tl-card h4{font-size:16px;font-weight:700;margin-bottom:4px;}
+.tl-card .tl-state{font-size:12px;font-weight:500;margin-bottom:8px;}
+.tl-card .tl-desc{font-size:12px;color:var(--ink2);}
+.tl-green{background:var(--green-l);border:1px solid rgba(58,158,114,0.15);}
+.tl-green .tl-dot{background:var(--green);}
+.tl-green h4{color:var(--green);}
+.tl-green .tl-state{color:var(--green);}
+.tl-yellow{background:var(--amber-l);border:1px solid rgba(196,138,42,0.15);}
+.tl-yellow .tl-dot{background:var(--amber);}
+.tl-yellow h4{color:var(--amber);}
+.tl-yellow .tl-state{color:var(--amber);}
+.tl-red{background:var(--red-l);border:1px solid rgba(192,69,58,0.15);}
+.tl-red .tl-dot{background:var(--red);}
+.tl-red h4{color:var(--red);}
+.tl-red .tl-state{color:var(--red);}
+
+/* Vertical steps */
+.v-steps{display:flex;flex-direction:column;gap:0;}
+.v-step{display:grid;grid-template-columns:48px 1fr;gap:14px;position:relative;padding-bottom:20px;}
+.v-step:last-child{padding-bottom:0;}
+.v-step:not(:last-child)::before{content:'';position:absolute;left:23px;top:52px;bottom:0;width:2px;background:var(--border);}
+.v-num{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;}
+.v-body h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+.v-body p{font-size:13px;color:var(--ink2);}
+.v-example{background:rgba(0,0,0,0.03);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:8px;}
+.v-note{margin-top:8px;padding:8px 12px;border-radius:8px;border-left:3px solid;font-size:12px;font-weight:500;}
+
+/* Split comparison */
+.split-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+@media(max-width:560px){.split-compare{grid-template-columns:1fr;}}
+.sc-side{border-radius:var(--r);padding:20px;}
+.sc-side h4{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.sc-side .sc-items{display:flex;flex-direction:column;gap:5px;}
+.sc-side .sc-item{font-size:13px;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;}
+.sc-stop{background:var(--red-l);border:1px solid rgba(192,69,58,0.12);}
+.sc-stop h4{color:var(--red);}
+.sc-stop .sc-item{background:rgba(192,69,58,0.05);color:var(--red);}
+.sc-pass{background:var(--green-l);border:1px solid rgba(58,158,114,0.12);}
+.sc-pass h4{color:var(--green);}
+.sc-pass .sc-item{background:rgba(58,158,114,0.05);color:var(--green);}
+
+/* Pit cards */
+.pit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;}
+@media(max-width:640px){.pit-grid{grid-template-columns:1fr;}}
+.pit-card{border-radius:12px;padding:18px;text-align:center;}
+.pit-card .pit-icon{font-size:24px;margin-bottom:6px;}
+.pit-card h4{font-size:14px;font-weight:700;margin-bottom:4px;}
+.pit-card p{font-size:12px;color:var(--ink2);}
+.pit-card .pit-learn{font-size:12px;font-weight:600;margin-top:6px;}
+.pit-1{background:#fef0ef;border:1px solid rgba(192,69,58,0.12);}
+.pit-1 h4{color:var(--red);}
+.pit-1 .pit-learn{color:var(--red);}
+.pit-2{background:var(--blue-l);border:1px solid rgba(58,111,181,0.12);}
+.pit-2 h4{color:var(--blue);}
+.pit-2 .pit-learn{color:var(--blue);}
+.pit-3{background:#fff8f0;border:1px solid rgba(196,138,42,0.12);}
+.pit-3 h4{color:var(--amber);}
+.pit-3 .pit-learn{color:var(--amber);}
+
+/* Litmus box */
+.litmus-box{
+  background:var(--blue-l);border:1px solid rgba(58,111,181,0.15);
+  border-radius:var(--r);padding:22px;margin-bottom:18px;text-align:center;
+}
+.litmus-box h4{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:10px;}
+.litmus-box .l-q{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:14px;}
+.litmus-paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:480px){.litmus-paths{grid-template-columns:1fr;}}
+.litmus-path{border-radius:10px;padding:14px;font-size:14px;font-weight:600;text-align:center;}
+.lp-yes{background:rgba(58,158,114,0.08);color:var(--green);border:1px solid rgba(58,158,114,0.12);}
+.lp-no{background:rgba(192,69,58,0.06);color:var(--red);border:1px solid rgba(192,69,58,0.1);}
+.litmus-box .l-bottom{margin-top:12px;font-size:14px;font-weight:600;color:var(--blue);}
+
+/* Timing card */
+.timing-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  box-shadow:var(--sh);overflow:hidden;margin-bottom:18px;
+}
+.timing-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
+.timing-row:last-child{border-bottom:none;}
+@media(max-width:500px){.timing-row{grid-template-columns:1fr;}}
+.timing-cell{padding:18px 20px;}
+.timing-cell .tc-label{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;}
+.timing-cell p{font-size:14px;}
+.tc-when{background:rgba(0,0,0,0.02);}
+.tc-when .tc-label{color:var(--ink3);}
+.tc-do .tc-label{color:var(--teal);}
+
+/* Recovery methods */
+.recovery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
+@media(max-width:600px){.recovery-grid{grid-template-columns:repeat(2,1fr);}}
+.rec-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;box-shadow:var(--sh);transition:transform 0.2s;}
+.rec-card:hover{transform:translateY(-2px);}
+.rec-card .rec-icon{font-size:28px;margin-bottom:6px;}
+.rec-card .rec-name{font-size:13px;font-weight:600;color:var(--ink);}
+.rec-card .rec-note{font-size:11px;color:var(--ink3);margin-top:2px;}
+
+/* Analogy card */
+.analogy{
+  background:linear-gradient(135deg,rgba(58,111,181,0.04),rgba(58,111,181,0.01));
+  border:1px solid rgba(58,111,181,0.12);border-left:3px solid var(--blue);
+  border-radius:var(--r);padding:20px;margin-bottom:18px;
+}
+.analogy h4{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:6px;}
+.analogy p{font-size:14px;color:var(--ink2);font-style:italic;}
+
+/* Final */
+.final{
+  background:linear-gradient(135deg,#2a2420,#3c332c);color:#faf7f2;
+  border-radius:18px;padding:36px 28px;text-align:center;
+  box-shadow:var(--sh-lg);position:relative;overflow:hidden;
+}
+.final::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(196,138,42,0.12),transparent 70%);}
+.final blockquote{
+  font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;
+  line-height:1.8;margin-bottom:12px;
+  background:linear-gradient(135deg,var(--amber),var(--red),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.final .f-sub{font-size:14px;opacity:0.75;margin-bottom:6px;}
+.final .f-key{font-size:16px;font-weight:700;color:var(--amber);}
+
+.fade{opacity:0;transform:translateY(16px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.fade.vis{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="overline">高阶场景</div>
+  <h1>持续烦躁型：低强度长时间的应对策略</h1>
+  <p class="sub">不是"爆一下就结束"，而是一整个下午都烦躁、无理——这需要完全不同的策略</p>
+</div>
+
+<div class="wrap">
+
+  <!-- Context -->
+  <div class="card context-card fade">
+    <h3>📌 这个场景的特殊性</h3>
+    <p style="font-size:14px;color:var(--ink2);margin-bottom:10px;">孩子处在一个<strong>"持续失调状态"</strong>——还没爆，但一直烦。如果只用"边界+不回应"，往往会越来越对抗。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+      <span style="border-radius:8px;padding:5px 14px;font-size:12px;font-weight:500;background:var(--red-l);border:1px solid rgba(192,69,58,0.1);color:var(--red);">低强度</span>
+      <span style="border-radius:8px;padding:5px 14px;font-size:12px;font-weight:500;background:var(--amber-l);border:1px solid rgba(196,138,42,0.1);color:var(--amber);">长时间</span>
+      <span style="border-radius:8px;padding:5px 14px;font-size:12px;font-weight:500;background:var(--violet-l);border:1px solid rgba(123,94,167,0.1);color:var(--violet);">持续失调</span>
+    </div>
+  </div>
+
+  <!-- Understanding -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--blue-l);">🔍</div>
+    <h2>先理解：这类状态在发生什么？</h2>
+  </div>
+
+  <div class="analogy fade">
+    <h4>💡 成人类比</h4>
+    <p>"今天就是看什么都烦，但又说不上来。"——孩子也一样，只是他更不会表达。</p>
+  </div>
+
+  <div class="traffic fade">
+    <div class="tl-card tl-green">
+      <div class="tl-dot">😊</div>
+      <h4>正常状态</h4>
+      <div class="tl-state">能自控 · 能沟通</div>
+      <div class="tl-desc">可以正常教规矩、提要求。</div>
+    </div>
+    <div class="tl-card tl-yellow" style="box-shadow:var(--sh-lg);transform:scale(1.03);">
+      <div style="position:absolute;top:8px;right:8px;font-size:10px;font-weight:700;color:var(--amber);background:rgba(196,138,42,0.1);padding:2px 8px;border-radius:6px;">← 本文重点</div>
+      <div class="tl-dot">😤</div>
+      <h4>持续烦躁</h4>
+      <div class="tl-state">控制力下降 · 还没崩</div>
+      <div class="tl-desc">累/饿/刺激过多。心里不舒服但说不出来。</div>
+    </div>
+    <div class="tl-card tl-red">
+      <div class="tl-dot">😭</div>
+      <h4>完全失控</h4>
+      <div class="tl-state">大脑下线 · 崩溃</div>
+      <div class="tl-desc">需要全面安抚，停止所有要求。</div>
+    </div>
+  </div>
+
+  <div class="signal-box fade" style="background:var(--amber-l);border:1px solid rgba(196,138,42,0.12);">
+    <div class="s-icon">❗</div>
+    <div>
+      <h4 style="color:var(--amber);">关键认识</h4>
+      <p>这不是单纯"态度问题"，而是<strong>状态问题 + 表达问题</strong>叠加。孩子控制力已经下降，但还没完全崩。</p>
+    </div>
+  </div>
+
+  <!-- Core Strategy -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--teal-l);">🎯</div>
+    <h2>核心策略</h2>
+  </div>
+
+  <div class="core-q fade">
+    <div class="q-label">非常关键的一句话</div>
+    <div class="q-main"><em>降低要求</em> + <em>保留底线</em></div>
+    <div style="font-size:14px;opacity:0.7;margin-top:10px;">少纠正一点态度，多稳住整体状态</div>
+  </div>
+
+  <!-- Five Steps -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--green-l);">📋</div>
+    <h2>五步实操流程</h2>
+  </div>
+
+  <div class="card fade">
+    <div class="v-steps">
+
+      <!-- Step 1 -->
+      <div class="v-step">
+        <div class="v-num" style="background:var(--amber);">1</div>
+        <div class="v-body">
+          <h4 style="color:var(--amber);">先"降档"，不要每句都纠正</h4>
+          <p>每句都纠正只会让冲突升级。正确做法：<strong>只抓底线问题，放过语气问题。</strong></p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="v-step">
+        <div class="v-num" style="background:var(--teal);">2</div>
+        <div class="v-body">
+          <h4 style="color:var(--teal);">用"状态语言"替代"纠错语言"</h4>
+          <p>不说"你态度不好"，而是帮他看到自己的状态。</p>
+          <div class="v-example">
+            ❌ "你好好说话！" · "你态度不好！"<br>
+            ✔ <strong>"你今天好像一直不太舒服 / 很烦。"</strong><br>
+            → 帮他意识到自己的状态，降低对抗
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="v-step">
+        <div class="v-num" style="background:var(--blue);">3</div>
+        <div class="v-body">
+          <h4 style="color:var(--blue);">主动"减负"（非常关键）</h4>
+          <p>这种状态下，孩子扛不住正常要求了。减少指令、降低标准、提供恢复机会。</p>
+          <div class="v-example">
+            "我们先休息一下。"<br>
+            "要不要抱一下 / 安静一下？"<br>
+            "我们先不做这个了。"
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="v-step">
+        <div class="v-num" style="background:var(--red);">4</div>
+        <div class="v-body">
+          <h4 style="color:var(--red);">设置"低冲突边界"</h4>
+          <p>当他真的过界时，用最简版本：</p>
+          <div class="v-example">
+            <strong>"我不接受这样说话。"</strong><br>
+            然后暂停互动（简化版不回应）
+          </div>
+          <div class="v-note" style="border-color:var(--red);background:rgba(192,69,58,0.04);color:var(--red);">
+            ⚠️ 不拉长战线 · ⚠️ 不讲道理
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="v-step">
+        <div class="v-num" style="background:var(--green);">5</div>
+        <div class="v-body">
+          <h4 style="color:var(--green);">帮助他"恢复"，而不是一直管</h4>
+          <p>这个阶段的重点不是"教对错"，而是让他回到稳定状态。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Step 1 detail: bottom line vs let go -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--amber-l);">⚖️</div>
+    <h2>第一步细化：什么该管，什么放过？</h2>
+  </div>
+
+  <div class="split-compare fade">
+    <div class="sc-side sc-stop">
+      <h4>🚫 底线问题 → 必须管</h4>
+      <div class="sc-items">
+        <div class="sc-item">💢 侮辱（你很坏、你闭嘴）</div>
+        <div class="sc-item">👊 威胁（我打你）</div>
+        <div class="sc-item">⚡ 明显攻击行为</div>
+      </div>
+    </div>
+    <div class="sc-side sc-pass">
+      <h4>🟢 语气问题 → 暂时放过</h4>
+      <div class="sc-items">
+        <div class="sc-item">😒 语气差</div>
+        <div class="sc-item">😤 不耐烦</div>
+        <div class="sc-item">💬 小抱怨</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recovery methods -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--green-l);">💚</div>
+    <h2>第五步细化：帮助恢复的方法</h2>
+  </div>
+
+  <div class="recovery-grid fade">
+    <div class="rec-card">
+      <div class="rec-icon">🤫</div>
+      <div class="rec-name">安静时间</div>
+      <div class="rec-note">不是惩罚</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">🤗</div>
+      <div class="rec-name">亲密接触</div>
+      <div class="rec-note">抱、靠、贴</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">🎨</div>
+      <div class="rec-name">简单活动</div>
+      <div class="rec-note">画画、拼图</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">🌳</div>
+      <div class="rec-name">户外放电</div>
+      <div class="rec-note">跑、跳、走</div>
+    </div>
+  </div>
+
+  <!-- Key Judgment -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--blue-l);">🧭</div>
+    <h2>关键判断</h2>
+  </div>
+
+  <div class="litmus-box fade">
+    <h4>🧭 随时问自己</h4>
+    <div class="l-q">现在更重要的是"教规矩"，还是"把状态拉回来"？</div>
+    <div class="litmus-paths">
+      <div class="litmus-path lp-yes">持续烦躁时 → 优先恢复状态</div>
+      <div class="litmus-path lp-no">状态稳定后 → 再谈规矩</div>
+    </div>
+    <div class="l-bottom">恢复了，才有能力学。</div>
+  </div>
+
+  <!-- Traps -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--red-l);">⛔</div>
+    <h2>容易踩的三个坑</h2>
+  </div>
+
+  <div class="pit-grid fade">
+    <div class="pit-card pit-1">
+      <div class="pit-icon">🔁</div>
+      <h4>一整天都在纠正态度</h4>
+      <p>孩子越来越炸<br>父母越来越累</p>
+      <div class="pit-learn">→ 双输循环</div>
+    </div>
+    <div class="pit-card pit-2">
+      <div class="pit-icon">🗣️</div>
+      <h4>用讲道理解决情绪状态</h4>
+      <p>这种时候孩子的大脑<br>听不进去</p>
+      <div class="pit-learn">→ 学习通道关闭</div>
+    </div>
+    <div class="pit-card pit-3">
+      <div class="pit-icon">🎭</div>
+      <h4>以为这是"故意的"</h4>
+      <p>其实是已经控制不住<br>但还没崩</p>
+      <div class="pit-learn">→ 误判导致升级</div>
+    </div>
+  </div>
+
+  <!-- When to teach -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--teal-l);">⏰</div>
+    <h2>什么时候再"教"？</h2>
+  </div>
+
+  <div class="timing-card fade">
+    <div class="timing-row">
+      <div class="timing-cell tc-when">
+        <div class="tc-label">时机</div>
+        <p>晚上平静了 / 第二天状态好</p>
+      </div>
+      <div class="timing-cell tc-do">
+        <div class="tc-label">怎么说</div>
+        <p>"昨天你一下午都很烦，下次可以早点告诉我。"</p>
+      </div>
+    </div>
+    <div class="timing-row">
+      <div class="timing-cell tc-when">
+        <div class="tc-label">教的是什么</div>
+        <p>教"觉察"——觉察自己的状态</p>
+      </div>
+      <div class="timing-cell tc-do">
+        <div class="tc-label">不是什么</div>
+        <p>不是"批评"——不是翻旧账</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final -->
+  <div class="final fade">
+    <blockquote>当孩子状态差的时候，<br>你的角色不是"纠错机器"，<br>而是"调节器"。</blockquote>
+    <div class="f-sub">你帮他稳住，他才有能力变好。</div>
+    <div class="f-key">降低要求 + 保留底线 = 最优解</div>
+  </div>
+
+</div>
+
+<script>
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.1});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
