@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>失控vs故意：父母角色切换指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ef;--bg2:#fffdf8;--ink:#2a2420;--ink2:#6a5e54;--ink3:#9e9184;
+  --border:rgba(42,37,32,0.07);
+  --red:#c0453a;--red-l:rgba(192,69,58,0.07);
+  --amber:#c48a2a;--amber-l:rgba(196,138,42,0.07);
+  --teal:#23877a;--teal-l:rgba(35,135,122,0.07);
+  --blue:#3a6fb5;--blue-l:rgba(58,111,181,0.07);
+  --violet:#7b5ea7;--violet-l:rgba(123,94,167,0.07);
+  --green:#3a9e72;--green-l:rgba(58,158,114,0.07);
+  --r:14px;
+  --sh:0 2px 14px rgba(42,37,32,0.06);
+  --sh-lg:0 6px 28px rgba(42,37,32,0.11);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;overflow-x:hidden;}
+
+.hero{text-align:center;padding:48px 24px 16px;position:relative;}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(192,69,58,0.05),transparent 60%);pointer-events:none;}
+.hero .overline{font-size:13px;color:var(--amber);letter-spacing:0.1em;font-weight:600;margin-bottom:6px;}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:clamp(22px,4.2vw,36px);font-weight:700;background:linear-gradient(135deg,var(--red),var(--amber),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.hero .sub{font-size:14px;color:var(--ink2);max-width:480px;margin:0 auto;font-weight:300;}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 80px;}
+
+/* shared */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);padding:24px;margin-bottom:18px;}
+.card h3{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin:36px 0 16px;}
+.sec-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.sec-head h2{font-family:'Noto Serif SC',serif;font-size:19px;font-weight:700;}
+
+/* context card */
+.context-card{
+  border-left:3px solid var(--amber);
+  background:linear-gradient(135deg,rgba(196,138,42,0.04),rgba(196,138,42,0.01));
+}
+.context-card h3{color:var(--amber);}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.tag-row span{
+  border-radius:8px;padding:5px 14px;font-size:12px;font-weight:500;
+}
+
+/* core question */
+.core-q{
+  background:linear-gradient(135deg,#2a2420,#3c332c);color:#faf7f2;
+  border-radius:16px;padding:28px;text-align:center;
+  margin-bottom:18px;box-shadow:var(--sh-lg);
+}
+.core-q .q-label{font-size:13px;opacity:0.6;margin-bottom:8px;}
+.core-q .q-main{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;line-height:1.6;}
+.core-q em{color:var(--amber);font-style:normal;}
+
+/* two-path split */
+.split{display:grid;grid-template-columns:1fr 48px 1fr;align-items:stretch;gap:0;margin-bottom:18px;}
+@media(max-width:600px){.split{grid-template-columns:1fr;gap:12px;}}
+.split-side{border-radius:var(--r);padding:22px;display:flex;flex-direction:column;}
+.split-side h4{font-size:16px;font-weight:700;margin-bottom:8px;}
+.split-side p{font-size:13px;flex:1;}
+.split-side .signals{margin-top:10px;display:flex;flex-direction:column;gap:5px;}
+.split-side .sig{font-size:13px;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;}
+.s-unable{background:var(--red-l);border:1px solid rgba(192,69,58,0.12);}
+.s-unable h4{color:var(--red);}
+.s-unable .sig{background:rgba(192,69,58,0.05);color:var(--red);}
+.s-testing{background:var(--amber-l);border:1px solid rgba(196,138,42,0.12);}
+.s-testing h4{color:var(--amber);}
+.s-testing .sig{background:rgba(196,138,42,0.05);color:var(--amber);}
+.split-vs{display:flex;align-items:center;justify-content:center;font-family:'Noto Serif SC',serif;font-size:20px;color:var(--ink3);font-weight:700;}
+@media(max-width:600px){.split-vs{font-size:16px;}}
+
+/* key signal */
+.signal-box{
+  background:var(--red-l);border:1px solid rgba(192,69,58,0.12);
+  border-radius:var(--r);padding:20px;margin-bottom:18px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.signal-box .s-icon{font-size:24px;flex-shrink:0;}
+.signal-box h4{font-size:14px;font-weight:700;color:var(--red);margin-bottom:4px;}
+.signal-box p{font-size:13px;color:var(--ink2);}
+
+/* three roles model */
+.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;}
+@media(max-width:640px){.roles-grid{grid-template-columns:1fr;}}
+.role-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px;text-align:center;box-shadow:var(--sh);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.role-card:hover{transform:translateY(-2px);box-shadow:var(--sh-lg);}
+.role-card .r-icon{font-size:32px;margin-bottom:10px;}
+.role-card .r-state{font-size:11px;font-weight:700;letter-spacing:0.06em;padding:3px 12px;border-radius:20px;display:inline-block;margin-bottom:8px;}
+.role-card h4{font-size:16px;font-weight:700;margin-bottom:6px;}
+.role-card .r-focus{font-size:13px;font-weight:600;margin-bottom:6px;}
+.role-card p{font-size:12px;color:var(--ink2);}
+.rc-1 .r-state{background:var(--red-l);color:var(--red);}
+.rc-1 h4{color:var(--red);}
+.rc-1 .r-focus{color:var(--red);}
+.rc-2 .r-state{background:var(--teal-l);color:var(--teal);}
+.rc-2 h4{color:var(--teal);}
+.rc-2 .r-focus{color:var(--teal);}
+.rc-3 .r-state{background:var(--amber-l);color:var(--amber);}
+.rc-3 h4{color:var(--amber);}
+.rc-3 .r-focus{color:var(--amber);}
+
+/* 4-step lost control */
+.v-steps{display:flex;flex-direction:column;gap:0;}
+.v-step{display:grid;grid-template-columns:48px 1fr;gap:14px;position:relative;padding-bottom:20px;}
+.v-step:last-child{padding-bottom:0;}
+.v-step:not(:last-child)::before{content:'';position:absolute;left:23px;top:52px;bottom:0;width:2px;background:var(--border);}
+.v-num{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;}
+.v-body h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+.v-body p{font-size:13px;color:var(--ink2);}
+.v-example{background:rgba(0,0,0,0.03);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:8px;}
+.v-note{margin-top:8px;padding:8px 12px;border-radius:8px;border-left:3px solid;font-size:12px;font-weight:500;}
+
+/* timing */
+.timing-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  box-shadow:var(--sh);overflow:hidden;margin-bottom:18px;
+}
+.timing-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
+.timing-row:last-child{border-bottom:none;}
+@media(max-width:500px){.timing-row{grid-template-columns:1fr;}}
+.timing-cell{padding:18px 20px;}
+.timing-cell .tc-label{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;}
+.timing-cell p{font-size:14px;}
+.tc-when{background:rgba(0,0,0,0.02);}
+.tc-when .tc-label{color:var(--ink3);}
+.tc-do .tc-label{color:var(--teal);}
+
+/* common mistake */
+.mistake-box{
+  background:var(--amber-l);border:1px solid rgba(196,138,42,0.15);
+  border-radius:var(--r);padding:20px;margin-bottom:18px;
+}
+.mistake-box h4{font-size:14px;font-weight:700;color:var(--amber);margin-bottom:6px;}
+.mistake-box p{font-size:13px;color:var(--ink2);}
+
+/* final */
+.final{
+  background:linear-gradient(135deg,#2a2420,#3c332c);color:#faf7f2;
+  border-radius:18px;padding:36px 28px;text-align:center;
+  box-shadow:var(--sh-lg);position:relative;overflow:hidden;
+}
+.final::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(196,138,42,0.1),transparent 70%);}
+.final blockquote{
+  font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;
+  line-height:1.8;margin-bottom:12px;
+  background:linear-gradient(135deg,var(--red),var(--amber),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.final .f-sub{font-size:14px;opacity:0.75;margin-bottom:6px;}
+.final .f-key{font-size:16px;font-weight:700;color:var(--amber);}
+
+/* help-or-not decision */
+.decision-q{
+  background:linear-gradient(135deg,#2a2420,#3c332c);color:#faf7f2;
+  border-radius:14px;padding:22px 24px;text-align:center;margin-bottom:18px;
+  font-size:15px;font-weight:500;line-height:1.7;
+}
+.decision-q em{color:var(--amber);font-style:normal;font-weight:700;}
+.situation-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+@media(max-width:560px){.situation-grid{grid-template-columns:1fr;}}
+.sit-card{border-radius:var(--r);padding:22px;position:relative;}
+.sit-card h4{font-size:15px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.sit-card p{font-size:13px;color:var(--ink2);}
+.sit-card .sit-examples{margin-top:10px;display:flex;flex-direction:column;gap:5px;}
+.sit-card .sit-ex{font-size:13px;padding:6px 10px;border-radius:8px;display:flex;align-items:center;gap:6px;}
+.sit-card .sit-do{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:13px;}
+.sit-card .sit-do .sd-label{font-size:11px;font-weight:700;letter-spacing:0.06em;margin-bottom:4px;}
+.sit-a{background:var(--green-l);border:1px solid rgba(58,158,114,0.15);}
+.sit-a h4{color:var(--green);}
+.sit-a .sit-ex{background:rgba(58,158,114,0.05);color:var(--green);}
+.sit-a .sit-do{background:rgba(58,158,114,0.06);}
+.sit-a .sit-do .sd-label{color:var(--green);}
+.sit-b{background:var(--red-l);border:1px solid rgba(192,69,58,0.12);}
+.sit-b h4{color:var(--red);}
+.sit-b .sit-ex{background:rgba(192,69,58,0.05);color:var(--red);}
+.sit-b .sit-do{background:rgba(192,69,58,0.06);}
+.sit-b .sit-do .sd-label{color:var(--red);}
+.dec-table{width:100%;border-collapse:separate;border-spacing:0 6px;margin-bottom:18px;}
+.dec-table th{font-size:11px;font-weight:700;color:var(--ink3);text-align:left;padding:4px 14px;letter-spacing:0.06em;}
+.dec-table td{padding:12px 14px;font-size:14px;border-radius:8px;}
+.dec-table tr:nth-child(1) td{background:var(--green-l);}
+.dec-table tr:nth-child(2) td{background:var(--red-l);}
+.dec-table tr:nth-child(3) td{background:var(--amber-l);}
+.dec-table td:last-child{font-weight:700;text-align:center;}
+.pit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+@media(max-width:540px){.pit-grid{grid-template-columns:1fr;}}
+.pit-card{border-radius:12px;padding:18px;text-align:center;}
+.pit-card .pit-icon{font-size:24px;margin-bottom:6px;}
+.pit-card h4{font-size:14px;font-weight:700;margin-bottom:4px;}
+.pit-card p{font-size:12px;}
+.pit-card .pit-learn{font-size:12px;font-weight:500;margin-top:6px;}
+.pit-over{background:#fef0ef;border:1px solid rgba(192,69,58,0.12);}
+.pit-over h4{color:var(--red);}
+.pit-over .pit-learn{color:var(--red);}
+.pit-under{background:#fff8f0;border:1px solid rgba(196,138,42,0.12);}
+.pit-under h4{color:var(--amber);}
+.pit-under .pit-learn{color:var(--amber);}
+.litmus-box{
+  background:var(--blue-l);border:1px solid rgba(58,111,181,0.15);
+  border-radius:var(--r);padding:22px;margin-bottom:18px;text-align:center;
+}
+.litmus-box h4{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:10px;}
+.litmus-box .l-q{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:14px;}
+.litmus-paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:480px){.litmus-paths{grid-template-columns:1fr;}}
+.litmus-path{border-radius:10px;padding:14px;font-size:14px;font-weight:600;text-align:center;}
+.lp-yes{background:rgba(58,158,114,0.08);color:var(--green);border:1px solid rgba(58,158,114,0.12);}
+.lp-no{background:rgba(192,69,58,0.06);color:var(--red);border:1px solid rgba(192,69,58,0.1);}
+.litmus-box .l-bottom{margin-top:12px;font-size:14px;font-weight:600;color:var(--blue);}
+
+.fade{opacity:0;transform:translateY(16px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.fade.vis{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="overline">关键补充</div>
+  <h1>做不到 vs 不愿意：父母角色切换指南</h1>
+  <p class="sub">不是所有"不礼貌"都该按同一种方式处理</p>
+</div>
+
+<div class="wrap">
+
+  <!-- Context -->
+  <div class="card context-card fade">
+    <h3>📌 这张图补充了什么？</h3>
+    <p style="font-size:14px;color:var(--ink2);margin-bottom:8px;">在前面的内容里，我们建立了完整的边界设定和冲突修复框架：</p>
+    <div class="tag-row">
+      <span style="background:var(--teal-l);border:1px solid rgba(35,135,122,0.12);color:var(--teal);">情绪表达与边界设定</span>
+      <span style="background:var(--red-l);border:1px solid rgba(192,69,58,0.1);color:var(--red);">吼叫处理与冲突修复</span>
+    </div>
+    <p style="font-size:14px;color:var(--ink2);">但有一种情况需要单独拿出来说：当孩子是累了、饿了、生病、崩溃时——他不是"不愿意好好说话"，而是<strong>"做不到"</strong>。这时候如果硬套边界流程，反而会升级冲突。这张图就是帮你在当下快速判断，切换到对的模式。</p>
+  </div>
+
+  <!-- Core question -->
+  <div class="core-q fade">
+    <div class="q-label">当孩子表达很差时，先问自己一句：</div>
+    <div class="q-main">他现在是<em>"做不到"</em>，还是<em>"不愿意"</em>？</div>
+  </div>
+
+  <!-- Two-path split -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--blue-l);">🔍</div>
+    <h2>两种状态，两种处理</h2>
+  </div>
+
+  <div class="split fade">
+    <div class="split-side s-unable">
+      <h4>🔴 做不到（大脑"下线"）</h4>
+      <p>情绪失控 / 身体状态差，自控能力已耗尽。再要求"好好说"基本做不到。</p>
+      <div class="signals">
+        <div class="sig">😭 哭到说不出完整句子</div>
+        <div class="sig">😤 身体紧绷、尖叫</div>
+        <div class="sig">😩 明显疲惫（揉眼、发呆）</div>
+        <div class="sig">🤒 生病、不舒服</div>
+      </div>
+    </div>
+    <div class="split-vs">vs</div>
+    <div class="split-side s-testing">
+      <h4>🟡 不愿意（故意试探）</h4>
+      <p>有自控能力，但在测试边界。能好好说，但选择不好好说。</p>
+      <div class="signals">
+        <div class="sig">😏 说完看你的反应</div>
+        <div class="sig">🗣️ 语言清晰但语气很冲</div>
+        <div class="sig">🔄 换个人就好好说了</div>
+        <div class="sig">⚡ 状态正常，不是累/饿/病</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="signal-box fade">
+    <div class="s-icon">🚨</div>
+    <div>
+      <h4>一个关键判断信号</h4>
+      <p>如果你越要求"好好说"，他越崩溃——那几乎可以确定：这是<strong>能力不足</strong>，不是态度问题。</p>
+    </div>
+  </div>
+
+  <!-- Three roles -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--violet-l);">🎭</div>
+    <h2>三种状态 → 三个父母角色</h2>
+  </div>
+
+  <div class="roles-grid fade">
+    <div class="role-card rc-1">
+      <div class="r-icon">🫂</div>
+      <div class="r-state">情绪失控</div>
+      <h4>安抚者</h4>
+      <div class="r-focus">重点：先稳定</div>
+      <p>接管情绪、降低刺激、不要求表达。等大脑恢复。</p>
+    </div>
+    <div class="role-card rc-2">
+      <div class="r-icon">🧑‍🏫</div>
+      <div class="r-state">情绪恢复</div>
+      <h4>教练</h4>
+      <div class="r-focus">重点：教表达</div>
+      <p>轻轻提醒、示范正确表达。这时候孩子才有能力学习。</p>
+    </div>
+    <div class="role-card rc-3">
+      <div class="r-icon">🛡️</div>
+      <div class="r-state">故意试探</div>
+      <h4>边界者</h4>
+      <div class="r-focus">重点：执行规则</div>
+      <p>要求重新表达、不回应不尊重的方式。</p>
+    </div>
+  </div>
+
+  <div class="mistake-box fade">
+    <h4>⚠️ 最常见的错误</h4>
+    <p>把三种状态混在一起处理——孩子崩溃时当他在试探，或者孩子试探时当他在崩溃。识别状态是第一步。</p>
+  </div>
+
+  <!-- When unable: 4 steps -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--red-l);">🔴</div>
+    <h2>当孩子"做不到"时：四步处理</h2>
+  </div>
+
+  <div class="card fade">
+    <div class="v-steps">
+      <div class="v-step">
+        <div class="v-num" style="background:var(--red);">1</div>
+        <div class="v-body">
+          <h4 style="color:var(--red);">接管情绪（优先级最高）</h4>
+          <p>目标只有一个：让大脑先恢复。</p>
+          <div class="v-example">
+            "你现在太难受了。" · "你很累/很不舒服。"<br>
+            可以：抱住、带离现场、降低刺激（关灯、减少声音）
+          </div>
+        </div>
+      </div>
+      <div class="v-step">
+        <div class="v-num" style="background:var(--amber);">2</div>
+        <div class="v-body">
+          <h4 style="color:var(--amber);">暂停"表达要求"</h4>
+          <p>不再坚持"你要重新说一遍""你这样说不行"。他不是不听，是做不到。</p>
+          <div class="v-note" style="border-color:var(--amber);background:rgba(196,138,42,0.05);color:var(--amber);">规则还在，但执行方式降级为"保护+引导"，不是"训练"</div>
+        </div>
+      </div>
+      <div class="v-step">
+        <div class="v-num" style="background:var(--teal);">3</div>
+        <div class="v-body">
+          <h4 style="color:var(--teal);">帮他"翻译"（非常重要）</h4>
+          <p>代他说出他想表达的，搭桥而不是放纵。</p>
+          <div class="v-example">
+            "你是想说：你不喜欢这样，对吗？"<br>
+            "你是太累了，不想继续了，对吗？"
+          </div>
+        </div>
+      </div>
+      <div class="v-step">
+        <div class="v-num" style="background:var(--blue);">4</div>
+        <div class="v-body">
+          <h4 style="color:var(--blue);">保留底线（但不升级冲突）</h4>
+          <p>不纠正语气，但也不完全顺从内容。</p>
+          <div class="v-example">
+            孩子崩溃说："你走开！！！"<br>
+            ✔ 接情绪："你现在很难受。"<br>
+            ✔ 轻边界："我会在旁边，但我不会走。"
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- When to teach -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--teal-l);">⏰</div>
+    <h2>什么时候再"教礼貌"？</h2>
+  </div>
+
+  <div class="timing-card fade">
+    <div class="timing-row">
+      <div class="timing-cell tc-when">
+        <div class="tc-label">时机</div>
+        <p>一定要等恢复之后：睡前、第二天、情绪平稳后</p>
+      </div>
+      <div class="timing-cell tc-do">
+        <div class="tc-label">怎么说</div>
+        <p>"刚才你很难受的时候，说话有点冲。下次你可以说：我不舒服 / 我不要。"</p>
+      </div>
+    </div>
+    <div class="timing-row">
+      <div class="timing-cell tc-when">
+        <div class="tc-label">为什么要等</div>
+        <p>失控时大脑处于生存模式，学习通道关闭。平稳后才有能力接收。</p>
+      </div>
+      <div class="timing-cell tc-do">
+        <div class="tc-label">效果</div>
+        <p>在对的时机教一次，比在崩溃时纠正十次更有效。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help or not: the next question -->
+  <div class="sec-head fade">
+    <div class="sec-icon" style="background:var(--green-l);">🤲</div>
+    <h2>崩溃时求助，到底帮不帮？</h2>
+  </div>
+
+  <div class="decision-q fade">
+    答案不是"帮"或"不帮"，而是要分清：<br>
+    你是在回应<em>需求</em>，还是在强化<em>表达方式</em>？<br>
+    判断公式：<em>这个需求本身，合理吗？</em>
+  </div>
+
+  <div class="situation-grid fade">
+    <div class="sit-card sit-a">
+      <h4>✅ 需求合理 → 帮</h4>
+      <p>即使他是崩溃着说的，也可以帮。</p>
+      <div class="sit-examples">
+        <div class="sit-ex">🥤 "帮我拿水"</div>
+        <div class="sit-ex">👕 "帮我穿衣服"</div>
+        <div class="sit-ex">😩 "我太累了走不动"</div>
+      </div>
+      <div class="sit-do">
+        <div class="sd-label">✔ 正确做法</div>
+        帮"事"，但不强化错误表达：<br>
+        "你现在很难受，我会帮你。"<br>
+        "等你好一点，我们再练习怎么说。"
+      </div>
+    </div>
+    <div class="sit-card sit-b">
+      <h4>❌ 需求不合理 → 不帮</h4>
+      <p>即使情绪崩溃，也不因情绪改变决定。</p>
+      <div class="sit-examples">
+        <div class="sit-ex">📺 要继续看动画（已结束）</div>
+        <div class="sit-ex">🍬 要吃糖（已说过不行）</div>
+        <div class="sit-ex">📏 要改变规则</div>
+      </div>
+      <div class="sit-do">
+        <div class="sd-label">✔ 正确做法</div>
+        接情绪，但不提供结果：<br>
+        "我知道你很难受。"<br>
+        "但这个事情不会改变。"
+      </div>
+    </div>
+  </div>
+
+  <div class="card fade">
+    <h3>📋 快速决策表</h3>
+    <table class="dec-table">
+      <tr><th>情况</th><th>帮不帮</th></tr>
+      <tr><td>合理需求 + 情绪崩溃</td><td style="color:var(--green);">✅ 帮</td></tr>
+      <tr><td>不合理需求 + 情绪崩溃</td><td style="color:var(--red);">❌ 不帮</td></tr>
+      <tr><td>不礼貌但没崩溃</td><td style="color:var(--amber);">❌ 不帮（用边界训练）</td></tr>
+    </table>
+  </div>
+
+  <div class="pit-grid fade">
+    <div class="pit-card pit-over">
+      <div class="pit-icon">😭→✅</div>
+      <h4>坑：因为他哭就什么都答应</h4>
+      <p>改变规则、满足不合理需求</p>
+      <div class="pit-learn">→ 孩子学到："崩溃就能改变规则"</div>
+    </div>
+    <div class="pit-card pit-under">
+      <div class="pit-icon">🗣️→❌</div>
+      <h4>坑：因为他说话不好就什么都不帮</h4>
+      <p>合理需求也拒绝</p>
+      <div class="pit-learn">→ 孩子学到："最难受时没人帮我"</div>
+    </div>
+  </div>
+
+  <div class="mistake-box fade">
+    <h4>⚠️ 帮的时候，不要说教</h4>
+    <p>❌ "你看你好好说我就帮你了" · "你刚刚那样不对"——这会让孩子更混乱。<br>✔ 正确顺序：<strong>先帮 → 等恢复 → 再教</strong>。</p>
+  </div>
+
+  <div class="litmus-box fade">
+    <h4>🧭 犹豫时的判断话</h4>
+    <div class="l-q">"如果他现在是平静地说，我会不会帮？"</div>
+    <div class="litmus-paths">
+      <div class="litmus-path lp-yes">会 → 那现在也可以帮</div>
+      <div class="litmus-path lp-no">不会 → 那现在也不帮</div>
+    </div>
+    <div class="l-bottom">情绪不改变规则，只改变方式。</div>
+  </div>
+
+  <div class="card fade" style="text-align:center;padding:22px;">
+    <p style="font-size:14px;color:var(--ink2);margin-bottom:8px;">你在帮孩子同时建立两条能力：</p>
+    <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+      <div style="background:var(--green-l);border:1px solid rgba(58,158,114,0.12);border-radius:12px;padding:14px 22px;text-align:center;">
+        <div style="font-size:22px;margin-bottom:4px;">🫂</div>
+        <div style="font-size:14px;font-weight:700;color:var(--green);">安全感</div>
+        <div style="font-size:12px;color:var(--ink2);">有人会在我难受时帮我</div>
+      </div>
+      <div style="background:var(--amber-l);border:1px solid rgba(196,138,42,0.12);border-radius:12px;padding:14px 22px;text-align:center;">
+        <div style="font-size:22px;margin-bottom:4px;">📏</div>
+        <div style="font-size:14px;font-weight:700;color:var(--amber);">规则感</div>
+        <div style="font-size:12px;color:var(--ink2);">世界不是我哭就能改变的</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--ink3);margin-top:10px;">这两条必须同时存在。</p>
+  </div>
+
+  <!-- Final -->
+  <div class="final fade">
+    <blockquote>在孩子失控的时候，关系比规则重要；<br>在孩子平稳的时候，规则比情绪重要。</blockquote>
+    <div class="f-sub">你真正要做到的不是"每次都纠正"，而是：</div>
+    <div class="f-key">在对的时机，做对的事。</div>
+  </div>
+
+</div>
+
+<script>
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.1});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
